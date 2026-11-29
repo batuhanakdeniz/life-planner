@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 import { addDays, DAYS, formatDate, startOfWeek, today } from '../util.js'
 import HabitPlant from '../design/HabitPlant.jsx'
+import { RewardToast, StreakFlame } from '../design/Rewards.jsx'
 
 const COLORS = ['#a78bfa', '#22d3ee', '#4ade80', '#fbbf24', '#f472b6', '#fb923c', '#60a5fa', '#f87171']
 
@@ -12,6 +13,7 @@ export default function Habits() {
   const [editing, setEditing] = useState(null) // null | 'new' | habit
   const [showArchived, setShowArchived] = useState(false)
   const [error, setError] = useState(null)
+  const [reward, setReward] = useState({ n: 0, text: '' })
   const sunday = addDays(monday, 6)
   const days = Array.from({ length: 7 }, (_, i) => addDays(monday, i))
   const now = today()
@@ -34,6 +36,7 @@ export default function Habits() {
       </div>
       <p className="subtitle">Bir güne tıklayarak işaretle; detay ve geçmiş için alışkanlığın adına tıkla.</p>
       {error && <div className="error" onClick={() => setError(null)}>{error}</div>}
+      <RewardToast trigger={reward.n}>{reward.text}</RewardToast>
 
       {editing && (
         <HabitForm key={editing === 'new' ? 'new' : editing.id} habit={editing === 'new' ? null : editing} onCancel={() => setEditing(null)}
@@ -75,14 +78,17 @@ export default function Habits() {
                         {d.scheduled ? (
                           <button className={`cell-btn ${d.done ? 'done' : ''}`} disabled={future || h.archived}
                             title={future ? 'Gelecek gün' : d.done ? 'Geri al' : 'Yapıldı olarak işaretle'}
-                            onClick={() => run(() => api.setHabitDone(h.id, d.date, !d.done))}>
+                            onClick={() => {
+                              if (!d.done && d.date === now) setReward((r) => ({ n: r.n + 1, text: `${h.name}: ${h.currentStreak + 1} günlük seri` }))
+                              run(() => api.setHabitDone(h.id, d.date, !d.done))
+                            }}>
                             {d.done ? '✓' : ''}
                           </button>
                         ) : <span className="off-day" title="Bu gün planlı değil">·</span>}
                       </td>
                     )
                   })}
-                  <td className="streak">{h.currentStreak > 0 ? `🔥 ${h.currentStreak}` : '—'}</td>
+                  <td className="streak">{h.currentStreak > 0 ? <StreakFlame days={h.currentStreak} /> : '—'}</td>
                 </tr>
               ))}
             </tbody>
@@ -181,7 +187,7 @@ function HabitDetail({ habit, onEdit, onArchive, onDelete }) {
       </div>
       {habit.description && <p className="muted">{habit.description}</p>}
       <div className="stats" style={{ margin: '16px 0' }}>
-        <div className="card stat"><div className="value">🔥 {habit.currentStreak}</div><div className="label">Mevcut seri</div></div>
+        <div className="card stat"><div className="value">{habit.currentStreak} gün</div><div className="label">Mevcut seri</div></div>
         <div className="card stat"><div className="value">⭐ {habit.longestStreak}</div><div className="label">En uzun seri</div></div>
         <div className="card stat"><div className="value">%{rate}</div><div className="label">Başarı oranı</div></div>
       </div>

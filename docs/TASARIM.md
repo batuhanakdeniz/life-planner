@@ -61,7 +61,7 @@ import { InkStamp, StreakFlame, RewardToast, WeekSummary } from './design/Reward
 <WeekSummary daysDone={6} action={…}>17 görev tamamlandı…</WeekSummary>
 ```
 
-Ödül bileşenleri hazır ama henüz Bugün ve Alışkanlıklar sayfalarına bağlanmadı.
+Bugün: alışkanlıklarda damga ve alev, işaretleyince kısa bildirim, pazar günleri haftalık özet. Alışkanlıklar: alev ve bildirim.
 
 ## Açılış sayfası
 
