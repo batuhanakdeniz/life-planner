@@ -1,27 +1,29 @@
-/* --- Manzara --- */
-.landscape { position: relative; overflow: hidden; isolation: isolate; color: #fff; }
+/* --- Manzara (sulu boya yer tutucu) --- */
+.landscape { position: relative; overflow: hidden; isolation: isolate; color: #2b2420; --scene-shadow: rgba(255, 253, 248, .6); }
+.landscape.night { color: #f1e9dc; --scene-shadow: rgba(20, 16, 14, .6); }
 .landscape-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .sky-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1.5s ease; }
-.sky-morning { background: linear-gradient(#4f6cb8, #f6a98a 65%, #ffd9a8); }
-.sky-noon { background: linear-gradient(#2460cf, #9fd0ff); }
-.sky-evening { background: linear-gradient(#3b2f78, #e0627a 62%, #ffab5e); }
-.sky-night { background: linear-gradient(#070b24, #27336e); }
+.sky-morning { background: linear-gradient(#f6c9a8, #fbe6cf 60%, #f8f4ec); }
+.sky-noon { background: linear-gradient(#bcd6e8, #e6eff3 60%, #f8f4ec); }
+.sky-evening { background: linear-gradient(#d98a6e, #f0b98c 58%, #f6dcc0); }
+.sky-night { background: linear-gradient(#18203a, #2a3352 60%, #3a3f5c); }
 .landscape.morning .sky-morning, .landscape.noon .sky-noon, .landscape.evening .sky-evening, .landscape.night .sky-night { opacity: 1; }
-.landscape .star { position: absolute; width: 2.5px; height: 2.5px; border-radius: 50%; background: #fff; opacity: 0; }
-.landscape.night .star { opacity: .85; animation: twinkle 2.8s ease-in-out infinite; }
-.landscape .orb { position: absolute; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 40px 8px rgba(255, 210, 122, .45); transition: left 1s var(--ease), top 1s var(--ease); }
-.landscape.night .orb { background: #e8ecff; box-shadow: 0 0 28px 4px rgba(232, 236, 255, .35); }
-.cloud { position: absolute; height: 18px; border-radius: 99px; background: #fff; opacity: .5; animation: drift 24s ease-in-out infinite alternate; }
-.cloud::before { content: ""; position: absolute; left: 22%; bottom: 100%; width: 45%; height: 70%; border-radius: 99px 99px 0 0; background: inherit; }
-.cloud-1 { width: 92px; left: 12%; top: 26%; }
-.cloud-2 { width: 64px; left: 68%; top: 40%; height: 12px; animation-duration: 32s; animation-delay: -9s; }
-.landscape.night .cloud { opacity: .25; }
+.landscape .star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #efe8d8; opacity: 0; }
+.landscape.night .star { opacity: .8; animation: twinkle 2.8s ease-in-out infinite; }
+.landscape .orb { position: absolute; width: 50px; height: 50px; margin: -25px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #f7b46a, #e8894a 70%, transparent 72%); opacity: .9; transition: left 1s var(--ease), top 1s var(--ease); }
+.landscape.night .orb { background: radial-gradient(circle at 40% 40%, #f6efe0, #e4dac4 70%, transparent 72%); }
 .hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 45%; display: block; }
+.hill { transition: fill 1.5s ease; }
+.hill-1 { fill: #c9b48f; opacity: .55; } .hill-2 { fill: #9fae86; opacity: .75; } .hill-3 { fill: #6f8a68; opacity: .9; }
+.landscape.evening .hill-1 { fill: #c98f6e; } .landscape.evening .hill-2 { fill: #9a7f6a; } .landscape.evening .hill-3 { fill: #5e5a4e; }
+.landscape.night .hill-1 { fill: #2c3654; } .landscape.night .hill-2 { fill: #232b45; } .landscape.night .hill-3 { fill: #1a2036; }
+.grain { position: absolute; inset: 0; opacity: .18; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.landscape.night .grain { mix-blend-mode: screen; opacity: .08; }
 
 /* --- Giriş kabuğu --- */
 .auth-screen { min-height: 100vh; min-height: 100dvh; display: grid; }
 .auth-screen > .landscape-content { display: grid; place-items: center; padding: 24px 16px; }
-main.auth-card { width: min(380px, 100%); padding: 28px; border-radius: 22px; background: var(--glass); color: var(--text); border: 1px solid rgba(255, 255, 255, .25); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 24px 60px rgba(7, 11, 36, .35); }
+main.auth-card { width: min(380px, 100%); padding: 28px; border-radius: 18px; color: var(--text); border: 1px solid var(--border); box-shadow: 0 24px 50px -20px rgba(60, 40, 20, .45); }
 .auth-card h1 { margin: 14px 0 4px; }
 .auth-subtitle { margin: 0 0 18px; color: var(--muted); }
 .auth-card form { display: grid; gap: 10px; }
@@ -31,18 +33,44 @@ main.auth-card { width: min(380px, 100%); padding: 28px; border-radius: 22px; ba
 
 /* --- Anasayfa üst bandı --- */
 .hero-banner { min-height: 230px; border-radius: var(--radius); margin-bottom: 20px; display: grid; }
-.hero-banner > .landscape-content { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding: 22px 24px; background: linear-gradient(100deg, rgba(7, 11, 36, .42), rgba(7, 11, 36, 0) 65%); }
-.hero-text { min-width: 0; text-shadow: 0 1px 8px rgba(7, 11, 36, .55); }
+.hero-banner > .landscape-content { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding: 22px 24px; }
+.hero-text { min-width: 0; text-shadow: 0 1px 10px var(--scene-shadow); }
 .hero-text h1 { font-size: 28px; margin: 0; text-wrap: balance; }
 .hero-text p { margin: 6px 0 0; }
 .hero-date { opacity: .9; font-size: 13px; }
 .hero-actions { display: flex; gap: 6px; }
-.hero-actions .btn { color: var(--text); background: var(--glass); border-color: transparent; }
+.hero-actions .btn { color: var(--text); background: var(--glass); border-color: var(--border); }
 
 /* --- Bitki --- */
 .habit-plant { flex-shrink: 0; overflow: visible; }
 .plant-grow { transform-box: fill-box; transform-origin: 50% 100%; animation: grow 1.2s cubic-bezier(.3, 1.4, .5, 1) both; }
 .plant-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 4.5s ease-in-out infinite alternate; }
+
+/* --- Ödül anları --- */
+.ink-stamp { --stamp: var(--sage); position: relative; width: 40px; height: 40px; border-radius: 50%; border: 2px dashed var(--stamp); background: none; cursor: pointer; flex-shrink: 0; padding: 0; }
+.ink-stamp.on { border-style: solid; border-color: transparent; }
+.ink-stamp > span { position: absolute; inset: -2px; border-radius: 50%; background: var(--stamp); opacity: 0; }
+.ink-stamp.on > span { opacity: .92; -webkit-mask: radial-gradient(circle, #000 62%, rgba(0,0,0,.75) 70%, transparent 72%); mask: radial-gradient(circle, #000 62%, rgba(0,0,0,.75) 70%, transparent 72%); }
+.ink-stamp .ink-stamp-hit { animation: stamp .45s cubic-bezier(.3, 1.6, .5, 1); }
+.ink-stamp svg { position: absolute; inset: 9px; fill: none; stroke: var(--surface); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.ink-stamp.on svg { opacity: 1; }
+@keyframes stamp { 0% { transform: scale(1.6) rotate(-14deg); opacity: .2; } 60% { transform: scale(.92) rotate(3deg); } 100% { transform: none; } }
+.streak-flame { display: inline-flex; gap: 4px; align-items: center; font-weight: 600; font-size: 13px; color: var(--accent); white-space: nowrap; }
+.landscape .streak-flame { color: inherit; }
+.streak-flame path { fill: var(--accent); transform-origin: 50% 90%; animation: flick 1.6s ease-in-out infinite alternate; }
+@keyframes flick { to { transform: scale(1.08, .94) rotate(3deg); } }
+.reward-toast { position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 50; background: var(--text); color: var(--bg); border-radius: 99px; padding: 7px 14px; font-weight: 700; font-size: 14px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s, transform .25s; }
+.reward-toast.show { opacity: 1; transform: none; }
+.week-summary { position: relative; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; }
+.week-summary h2 { margin: 0 0 6px; font-size: 22px; }
+.week-summary p { margin: 0 0 10px; }
+@media (max-width: 520px) { .week-summary { grid-template-columns: minmax(0, 1fr); } }
+.week-seal { width: 108px; height: 108px; border-radius: 50%; border: 3px double var(--accent); display: grid; place-items: center; text-align: center; font-family: var(--font-display); color: var(--accent); transform: rotate(-8deg); }
+.week-seal b { display: block; font-size: 28px; line-height: 1; }
+.week-confetti { position: absolute; inset: 0; pointer-events: none; }
+.week-confetti i { position: absolute; top: -12px; width: 6px; height: 10px; border-radius: 2px; background: var(--accent); animation: fall 3s linear 1 both; }
+.week-confetti i:nth-child(3n) { background: var(--sage); } .week-confetti i:nth-child(4n) { background: #e9b44c; }
+@keyframes fall { to { transform: translateY(240px) rotate(540deg); opacity: 0; } }
 
 /* --- Dengeli hareket --- */
 .rise { animation: rise var(--dur-enter) var(--ease) both; }
@@ -52,6 +80,8 @@ main.auth-card { width: min(380px, 100%); padding: 28px; border-radius: 22px; ba
 @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 @keyframes grow { from { transform: scale(.15); } }
 @media (prefers-reduced-motion: reduce) {
-  .rise, .plant-grow, .plant-sway, .cloud, .landscape.night .star { animation: none; }
+  .rise, .plant-grow, .plant-sway, .landscape.night .star, .ink-stamp-hit, .streak-flame path, .week-confetti i { animation: none !important; }
+  .week-confetti { display: none; }
+  .reward-toast, .hill { transition: none; }
   .sky-layer, .landscape .orb { transition: none; }
 }

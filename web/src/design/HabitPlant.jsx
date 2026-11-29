@@ -25,14 +25,14 @@ export default function HabitPlant({ streak = 0, size = 40 }) {
             {stage === 1 && <path d={`M18 ${34 - height}c6 0 8-5 8-6-5-1-8 2-8 6z`} fill="var(--leaf)" />}
             {stage === 3 && (
               <g transform={`translate(18 ${34 - height})`}>
-                {[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cy="-4.5" rx="3.2" ry="4.5" fill="var(--accent-2)" transform={`rotate(${a})`} />)}
-                <circle r="2.8" fill="#ffd27a" />
+                {[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cy="-4.5" rx="3.2" ry="4.5" fill="var(--accent)" transform={`rotate(${a})`} />)}
+                <circle r="2.8" fill="#e9b44c" />
               </g>
             )}
           </g>
         </g>
       )}
-      <path d="M9 34h18l-3 6H12z" fill="var(--accent-2)" opacity=".75" />
+      <path d="M9 34h18l-3 6H12z" fill="var(--accent)" opacity=".8" />
     </svg>
   )
 }

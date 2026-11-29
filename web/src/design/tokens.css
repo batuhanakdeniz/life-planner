@@ -1,27 +1,34 @@
-/* Gün Döngüsü tasarım değişkenleri. styles.css'ten SONRA yüklenir ve aynı adlı değişkenleri ezer. */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap');
+/* Sıcak Ajanda tasarım değişkenleri. styles.css'ten SONRA yüklenir ve aynı adlı değişkenleri ezer.
+   Açık tema: krem kâğıt, koyu mürekkep. Koyu tema: "gece defteri". Ayrıntı: docs/TASARIM.md */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap');
 
 :root {
-  --bg: #eef3fb;
-  --surface: #ffffff;
-  --surface-2: #e4ebf7;
-  --border: #d9e2f1;
-  --text: #142043;
-  --muted: #586789;
-  --accent: #3d5afe;
-  --accent-2: #ff8a5c;
-  --accent-soft: rgba(61, 90, 254, .10);
-  --on-accent: #ffffff;
+  --bg: #f8f4ec;            /* kâğıt */
+  --surface: #fffdf8;       /* sayfa */
+  --surface-2: #f1eadd;
+  --border: #e6dccb;
+  --text: #2b2420;          /* mürekkep */
+  --muted: #6f6356;
+  --accent: #c2502f;        /* kiremit: beyaz yazıyla 4.7:1 */
+  --accent-2: #5f7f5a;      /* adaçayı */
+  --accent-soft: #f6e1d6;
+  --on-accent: #fffdf8;
+  --sage: #5f7f5a;
+  --sage-soft: #e3ebdc;
+  --navy: #1f2e4a;          /* finans rakamları */
+  --navy-soft: #e3e8f1;
   --glow: none;
-  --success: #137a45;
-  --danger: #c92a2a;
-  --warn: #a85a00;
-  --info: #0b7285;
-  --leaf: #1f8a5b;
-  --glass: rgba(255, 255, 255, .82);
-  --radius: 16px;
+  --success: #3f6b3a;
+  --danger: #b3261e;
+  --warn: #8a5a00;
+  --info: #2f4a7a;          /* bağlantı yazısı */
+  --leaf: #5f7f5a;
+  --glass: rgba(255, 253, 248, .9);
+  --dot: rgba(43, 36, 32, .10);
+  --shadow: 0 1px 0 var(--border), 0 10px 24px -14px rgba(60, 40, 20, .28);
+  --radius: 14px;
   --radius-sm: 10px;
-  --font-display: Sora, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: Fraunces, Georgia, 'Times New Roman', serif;
   --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(.2, .8, .2, 1);
   --dur-fast: .15s;
@@ -30,22 +37,29 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0e1430; --surface: #18204a; --surface-2: #212b5c; --border: #2b356a;
-    --text: #edf0ff; --muted: #a0abd8; --accent: #8c9eff; --accent-2: #ffa27a;
-    --accent-soft: rgba(140, 158, 255, .16); --on-accent: #0e1430; --glow: none;
-    --success: #5fd08f; --danger: #ff8f8f; --warn: #ffc266; --info: #66d9e8;
-    --leaf: #5fd08f; --glass: rgba(24, 32, 74, .80);
+    --bg: #1d1916; --surface: #26211d; --surface-2: #2f2924; --border: #3a332c;
+    --text: #f1e9dc; --muted: #b5a898; --accent: #c2502f; --accent-2: #9cbf93;
+    --accent-soft: #3d2a22; --on-accent: #fffdf8; --glow: none; --sage: #9cbf93; --sage-soft: #2a3328;
+    --navy: #a9bde0; --navy-soft: #252c3a; --success: #9cbf93; --danger: #ff9b8f;
+    --warn: #f2c06b; --info: #a9bde0; --leaf: #9cbf93; --glass: rgba(38, 33, 29, .92);
+    --dot: rgba(241, 233, 220, .07); --shadow: 0 1px 0 var(--border), 0 10px 24px -14px rgba(0, 0, 0, .6);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0e1430; --surface: #18204a; --surface-2: #212b5c; --border: #2b356a;
-  --text: #edf0ff; --muted: #a0abd8; --accent: #8c9eff; --accent-2: #ffa27a;
-  --accent-soft: rgba(140, 158, 255, .16); --on-accent: #0e1430; --glow: none;
-  --success: #5fd08f; --danger: #ff8f8f; --warn: #ffc266; --info: #66d9e8;
-  --leaf: #5fd08f; --glass: rgba(24, 32, 74, .80);
+  --bg: #1d1916; --surface: #26211d; --surface-2: #2f2924; --border: #3a332c;
+  --text: #f1e9dc; --muted: #b5a898; --accent: #c2502f; --accent-2: #9cbf93;
+  --accent-soft: #3d2a22; --on-accent: #fffdf8; --glow: none; --sage: #9cbf93; --sage-soft: #2a3328;
+  --navy: #a9bde0; --navy-soft: #252c3a; --success: #9cbf93; --danger: #ff9b8f;
+  --warn: #f2c06b; --info: #a9bde0; --leaf: #9cbf93; --glass: rgba(38, 33, 29, .92);
+  --dot: rgba(241, 233, 220, .07); --shadow: 0 1px 0 var(--border), 0 10px 24px -14px rgba(0, 0, 0, .6);
 }
-h1, h2, h3, .brand, .stat .value, .big-num { font-family: var(--font-display); }
-/* Turuncu vurgu açık zeminde küçük yazı için yeterince koyu değil; metinde --info kullanılır. */
+h1, h2, h3, .brand { font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; }
+.card { box-shadow: var(--shadow); }
+/* Kiremit, koyu zeminde küçük yazı için yetersiz; metin vurgusunda --info kullanılır. */
 .link-btn, .video-sub a, .dash-link, .ts, .tl-today, .cal-day.now, .board-col.IN_PROGRESS h2, .tag.LOW { color: var(--info); }
-.stat .value { background: none; color: var(--accent); }
-.stat .value.plain { color: var(--text); }
+.stat .value { background: none; color: var(--text); font-variant-numeric: tabular-nums; }
+.nav button.active { color: var(--text); background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+/* Kâğıt dokusu: yalnızca bu sınıfı alan yüzeylerde. Finans ve yoğun listelerde kullanılmaz. */
+.paper { background-color: var(--surface); background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 18px 18px; }
+/* El çizimi alt çizgi */
+.ink-underline { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 35%, transparent) 62% 88%, transparent 88%); padding: 0 2px; }

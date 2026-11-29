@@ -1,66 +1,74 @@
-# Tasarım sistemi: Gün Döngüsü
+# Tasarım sistemi: Sıcak Ajanda
 
-Giriş ve anasayfa ekranları bu rehbere uyar. Kararlar 2026-11-29'da kullanıcıyla verildi ve eski koyu/neon mor temanın yerini alır.
+Uygulama, giriş ekranı ve açılış sayfası bu rehbere uyar. Kararlar 2026-11-29'da kullanıcıyla verildi. Bu sistem önceki "Gün Döngüsü" ve neon mor temanın yerini alır.
 
-**Seçimler:** tepeler manzarası, anasayfada üst bant, tam ekran manzara üstünde cam giriş kartı, yeni renkli ajanda logosu, alışkanlıklarda büyüyen bitkiler. Açık ve koyu tema birlikte; ilk açılışta cihaz ayarı izlenir. Animasyon dengeli.
+**Fikir:** premium bir kâğıt ajandanın dijital hali. Krem kâğıt, koyu mürekkep, serif başlık.
+**Katmanlar:** açılış sayfasında saate göre sabahtan geceye değişen gün sahnesi; uygulamada ölçülü ödül anları (mürekkep damgası, seri alevi, "+10", haftalık özet). Finans ekranları sade kalır.
+**Tema:** açık (kâğıt) ve koyu ("gece defteri") birlikte; ilk açılışta cihaz ayarı izlenir.
+**İllüstrasyon:** özgün illüstrasyonları bir illüstratör çizecek. O gelene kadar kodla çizilmiş yer tutucular var. Çizim listesi: `docs/ILLUSTRASYON.md`.
 
-Maketler: https://claude.ai/artifact/6TpCams8gDMgww93aViM69
+Önizleme: https://claude.ai/artifact/92b1cW8M4v5A44wxQUpeVq
 
 ## Kurulum
 
-`web/src/main.jsx` içinde, `styles.css`'ten **sonra**:
+`web/src/main.jsx` içinde `styles.css`'ten sonra `import './design/tokens.css'` (eklendi).
 
-```js
-import './design/tokens.css'
-```
-
-Bu satır tüm uygulamanın renklerini ve yazı tiplerini değiştirir; anasayfa işiyle eklendi. Aşağıdaki bileşenler bu dosya yüklü varsayar.
-
-## Karşılama sayfası
-
-`web/src/pages/Landing.jsx`, giriş yapmamış ziyaretçi içindir ve şimdilik yalnızca `#welcome` adresinde görünür. Giriş bağlanırken `App.jsx` içinde oturum yoksa `<Landing onLogin={…}/>` gösterilir; `onLogin` giriş ekranını açar. Üst bölümü manzarayı kullanır.
-
-## Kurallar
+## Renkler
 
 | Rol | Açık | Koyu | Değişken |
 |---|---|---|---|
-| Zemin | `#eef3fb` | `#0e1430` | `--bg` |
-| Kart | `#ffffff` | `#18204a` | `--surface` |
-| Yazı | `#142043` | `#edf0ff` | `--text` |
-| Ana vurgu | `#3d5afe` | `#8c9eff` | `--accent` |
-| İkinci vurgu (süs, dolgu) | `#ff8a5c` | `#ffa27a` | `--accent-2` |
-| Bağlantı yazısı | `#0b7285` | `#66d9e8` | `--info` |
+| Zemin (kâğıt) | `#f8f4ec` | `#1d1916` | `--bg` |
+| Kart (sayfa) | `#fffdf8` | `#26211d` | `--surface` |
+| Yazı (mürekkep) | `#2b2420` | `#f1e9dc` | `--text` |
+| Ana vurgu (kiremit) | `#c2502f` | `#c2502f` | `--accent` |
+| Alışkanlık (adaçayı) | `#5f7f5a` | `#9cbf93` | `--sage`, `--accent-2`, `--leaf` |
+| Finans rakamları (lacivert) | `#1f2e4a` | `#a9bde0` | `--navy` |
+| Bağlantı yazısı | `#2f4a7a` | `#a9bde0` | `--info` |
 
-- Başlık Sora, metin DM Sans. Yazı tipleri Google Fonts'tan yüklenir; internet yoksa sistem yazı tipi kullanılır.
-- Bileşenlerde sabit renk yerine değişken kullan. Manzara renkleri istisnadır, temaya değil saate bağlıdır.
-- `--accent-2` ile açık zeminde yazı yazma.
-- Parlama (neon) efekti yok.
-- Manzara yalnızca giriş ekranında ve anasayfa bandında. Diğer sayfalar sade kalır.
-- Hareket: açılışta yumuşak yükselme, bulut, yıldız, bitki salınımı. `prefers-reduced-motion` açıksa kapanır.
+- Kiremit düğme üstünde yazı her zaman `--on-accent` (krem). Kontrast 4.7:1.
+- Kiremidi küçük metin rengi olarak koyu zeminde kullanma; metin vurgusu için `--info`.
+- Parlama (glow) ve gradyanlı yazı yok.
+
+## Yazı
+
+- Başlık: **Fraunces** (600). Metin: **DM Sans**. İkisi de Türkçe karakterleri destekliyor; Google Fonts'tan yüklenir.
+- Rakamlar hizalı: `font-variant-numeric: tabular-nums`.
+
+## Yüzeyler
+
+- `.paper`: nokta desenli kâğıt. Giriş kartı, açılış sayfası, haftalık özet ve öne çıkan kartlarda kullanılır. **Finans ve yoğun listelerde kullanılmaz.**
+- `.ink-underline`: el çizimi alt çizgi, başlıkta tek kelime öbeği için.
+- Kartlar sıcak tonlu hafif gölge alır (`--shadow`).
+
+## Hareket
+
+Açılışta yumuşak yükselme, manzarada renk geçişi, gece yıldızlar, bitki salınımı, damga basma, alev titremesi, haftalık özette bir kez konfeti. `prefers-reduced-motion` açıksa hepsi durur.
 
 Gün dilimleri: sabah 06–11, öğle 11–17, akşam 17–20, gece 20–06 (yerel saat).
 
 ## Bileşenler (`web/src/design/`)
 
 ```jsx
-// Giriş: form ve oturum mantığı children olarak verilir.
-<AuthLayout>
-  <form onSubmit={…}>
-    <label>E-posta<input type="email" /></label>
-    <label>Şifre<input type="password" /></label>
-    <button className="btn primary">Giriş yap</button>
-  </form>
-</AuthLayout>
+<AuthLayout>…form…</AuthLayout>                 // giriş: manzara + kâğıt kart
+<HeroBanner name subtitle summary actions />    // Bugün üst bandı
+<Landscape hour className>…</Landscape>         // saate göre manzara (yer tutucu)
+<HabitPlant streak={n} />                       // 0 tohum, 1–2 filiz, 3–13 yapraklı, 14+ çiçek
 
-// Anasayfa üst bandı
-<HeroBanner name={ad} subtitle={tarih} summary="3 görevden 1 tanesi tamam." actions={…} />
-
-// Alışkanlık bitkisi: 0 tohum, 1–2 filiz, 3–13 yapraklı, 14+ çiçek
-<HabitPlant streak={h.currentStreak} />
+import { InkStamp, StreakFlame, RewardToast, WeekSummary } from './design/Rewards.jsx'
+<InkStamp done={h.doneOnDate} onToggle={(v) => …} label="Okuma" />
+<StreakFlame days={h.currentStreak} />
+<RewardToast trigger={sayac}>+10</RewardToast>  // trigger değişince bir kez görünür
+<WeekSummary daysDone={6} action={…}>17 görev tamamlandı…</WeekSummary>
 ```
 
-`Landscape`, `AuthLayout` ve `HeroBanner` isteğe bağlı `hour` alır; yalnızca önizleme ve test içindir.
+Ödül bileşenleri hazır ama henüz Bugün ve Alışkanlıklar sayfalarına bağlanmadı.
+
+## Açılış sayfası
+
+`web/src/pages/Landing.jsx`, şimdilik `#welcome` adresinde. Yapı: gün sahneli ilk ekran ve örnek Bugün kartı, bölüm listesi (`MODULES` dizisi; yeni özellik = yeni satır), hesap açmadan alışkanlık denemesi, sade finans bölümü, sık sorulanlar, kapanış.
+
+Henüz karar verilmediği için sayfada **fiyat, deneme süresi ve yasal metin bağlantıları yok.** "Ücretsiz dene" şimdilik giriş ekranını açar.
 
 ## Logo
 
-`assets/logo/logo.svg`, web favicon ve apple-touch-icon yeni renklerde. **Masaüstü** (Dock ikonu, `AppIcon.icns`, `app.css` teması) henüz eski görünümde.
+Kiremit zemin, krem ajanda, mürekkep halkalar, adaçayı ayraç. `assets/logo/logo.svg`, web favicon ve apple-touch-icon güncellendi. **Masaüstü uygulaması** (Dock ikonu, `AppIcon.icns`, `app.css`) hâlâ eski görünümde.

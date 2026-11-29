@@ -24,8 +24,8 @@ Finans'ta Ödemeler sekmesi iki alt sekmeye sahip: **Düzenli** ödemeler ve **H
 - Depo herkese açık (`batuhanakdeniz/life-planner`). Commit'lerde gizli GitHub e-postası kullanılıyor (`49098686+batuhanakdeniz@users.noreply.github.com`).
 - Kişisel veri (ekstre, kart bilgisi, adres) depoya girmez. Testler uydurma satırlarla yazılır.
 - Yerel PostgreSQL şifresiz; şifre gerekirse macOS Anahtarlığı önerildi.
-- Tema: koyu/neon, mor-camgöbeği vurgular. Açık tema da var.
-- Logo: neon mor ajanda (`assets/logo`). Dock, menü çubuğu ve favicon bu logoyu kullanıyor.
+- Tema: Sıcak Ajanda (krem kâğıt, Fraunces başlık, kiremit vurgu; koyu tema "gece defteri"). Ayrıntı `docs/TASARIM.md`. Masaüstü hâlâ eski neon temada.
+- Logo: kiremit zeminli ajanda (`assets/logo`). Web favicon güncel; Dock ve menü çubuğu simgesi henüz eski.
 
 **Finans**
 - Portföy ortalama maliyet yöntemiyle, her işlem kendi gününün USD/TRY kuruyla hem TL hem $ olarak tutuluyor.
