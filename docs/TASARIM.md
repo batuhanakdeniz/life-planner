@@ -71,4 +71,4 @@ Henüz karar verilmediği için sayfada **fiyat, deneme süresi ve yasal metin b
 
 ## Logo
 
-Kiremit zemin, krem ajanda, mürekkep halkalar, adaçayı ayraç. `assets/logo/logo.svg`, web favicon ve apple-touch-icon güncellendi. **Masaüstü uygulaması** (Dock ikonu, `AppIcon.icns`, `app.css`) hâlâ eski görünümde.
+Kiremit zemin, krem ajanda, mürekkep halkalar, adaçayı ayraç. `assets/logo/logo.svg`, web favicon ve apple-touch-icon güncellendi.

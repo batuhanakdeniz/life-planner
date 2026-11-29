@@ -20,7 +20,7 @@ const MODULES = [
 ]
 
 const FAQ = [
-  ['Hangi cihazlarda çalışıyor?', 'Web tarayıcısında ve macOS masaüstü uygulamasında.'],
+  ['Hangi cihazlarda çalışıyor?', 'Web tarayıcısında.'],
   ['Kredi kartı ekstresini okuyabiliyor mu?', 'Yapı Kredi ekstreleri destekleniyor. İş Bankası desteği deneme aşamasında.'],
   ['Altın ve döviz fiyatları nereden geliyor?', 'Kurlar TCMB’den, altın fiyatları Truncgil’den, hisseler Yahoo’dan otomatik güncellenir.'],
 ]

@@ -15,7 +15,7 @@
 - Manzaralar: katmanlı **PSD veya ayrık PNG** (gökyüzü, uzak tepe, orta tepe, ön tepe ayrı), en az 2880 × 1200 px. Katmanlar ayrı olursa saat geçişi ve hafif parallax yapılabilir. Ayrıca web için WebP/AVIF.
 - Küçük çizimler: **SVG** (tercihen) ya da şeffaf PNG, 2× çözünürlük.
 - Her manzaranın açık ve koyu temada okunur kalması gerekir; gece sürümü koyu temanın kendisidir.
-- Kullanım hakkı: web, masaüstü uygulaması ve tanıtım materyallerinde süresiz kullanım.
+- Kullanım hakkı: web, mobil uygulama ve tanıtım materyallerinde süresiz kullanım.
 
 ## Liste
 

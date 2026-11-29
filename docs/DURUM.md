@@ -6,9 +6,9 @@ Yeni bir oturumda bu dosyayı önce oku. Ayrıntılı kurulum ve çalıştırma 
 
 - **Backend:** Spring Boot 4, Java 25, PostgreSQL (`lifeplanner`), port 8080. Şema `ddl-auto=update` ile üretiliyor; yayın öncesi Flyway'e geçilecek.
 - **Web:** React + Vite, port 5173. `/api` istekleri backend'e proxy ediliyor (`API_TARGET` ile değiştirilebilir).
-- **Masaüstü:** JavaFX, `desktop/` klasörü. Aynı API'yi kullanır.
+- **Mobil:** Masaüstü (JavaFX) uygulaması kaldırıldı; proje telefon uygulamasıyla devam edecek.
 - **Obsidian kasası:** `~/Desktop/vault/batu/LifePlanner` (`LIFEPLANNER_VAULT`). Bülten ve Projeler tabloları iki yönlü senkron (`common/vault/VaultTableSync`).
-- **Yüklenen dosyalar:** depo dışında `~/.lifeplanner/uploads` (`LIFEPLANNER_UPLOADS`). Ortak altyapı: `common/upload`, web'de `FileDrop`, masaüstünde `FileDropZone`.
+- **Yüklenen dosyalar:** depo dışında `~/.lifeplanner/uploads` (`LIFEPLANNER_UPLOADS`). Ortak altyapı: `common/upload`, web'de `FileDrop`.
 - **Testler:** `./mvnw test` (38 test). Python tarafı: `python3 -m unittest tools/bulletin/test_bulletin.py`.
 
 ## Modüller
@@ -24,8 +24,8 @@ Finans'ta Ödemeler sekmesi iki alt sekmeye sahip: **Düzenli** ödemeler ve **H
 - Depo herkese açık (`batuhanakdeniz/life-planner`). Commit'lerde gizli GitHub e-postası kullanılıyor (`49098686+batuhanakdeniz@users.noreply.github.com`).
 - Kişisel veri (ekstre, kart bilgisi, adres) depoya girmez. Testler uydurma satırlarla yazılır.
 - Yerel PostgreSQL şifresiz; şifre gerekirse macOS Anahtarlığı önerildi.
-- Tema: Sıcak Ajanda (krem kâğıt, Fraunces başlık, kiremit vurgu; koyu tema "gece defteri"). Ayrıntı `docs/TASARIM.md`. Masaüstü hâlâ eski neon temada.
-- Logo: kiremit zeminli ajanda (`assets/logo`). Web favicon güncel; Dock ve menü çubuğu simgesi henüz eski.
+- Tema: Sıcak Ajanda (krem kâğıt, Fraunces başlık, kiremit vurgu; koyu tema "gece defteri"). Ayrıntı `docs/TASARIM.md`.
+- Logo: kiremit zeminli ajanda (`assets/logo`). Web favicon güncel.
 
 **Finans**
 - Portföy ortalama maliyet yöntemiyle, her işlem kendi gününün USD/TRY kuruyla hem TL hem $ olarak tutuluyor.
@@ -53,11 +53,10 @@ Finans'ta Ödemeler sekmesi iki alt sekmeye sahip: **Düzenli** ödemeler ve **H
 ## Açık işler
 
 1. Hesap özetlerinde sınıflandırılamayan iş yerleri var (liste uygulamada). Kullanıcının sınıf bilgisi bekleniyor. Kişisel harcama ayrıntıları depoya yazılmaz.
-2. Masaüstü hesap özetlerinin gerçek tıklamayla denenmesi (yalnızca ekran görüntüsüyle doğrulandı).
-3. İş Bankası ekstresinin ilk gerçek örneğiyle okuyucunun düzeltilmesi.
-4. Bülten için 5 takip kanalının kullanıcıdan alınması.
-5. Projeler: gerçek metrik kaynaklarının seçilmesi.
-6. Yayın öncesi: şemanın Flyway'e taşınması.
+2. İş Bankası ekstresinin ilk gerçek örneğiyle okuyucunun düzeltilmesi.
+3. Bülten için 5 takip kanalının kullanıcıdan alınması.
+4. Projeler: gerçek metrik kaynaklarının seçilmesi.
+5. Yayın öncesi: şemanın Flyway'e taşınması.
 
 ## Sıradaki adım
 
