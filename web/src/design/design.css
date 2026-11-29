@@ -1,0 +1,57 @@
+/* --- Manzara --- */
+.landscape { position: relative; overflow: hidden; isolation: isolate; color: #fff; }
+.landscape-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.sky-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1.5s ease; }
+.sky-morning { background: linear-gradient(#4f6cb8, #f6a98a 65%, #ffd9a8); }
+.sky-noon { background: linear-gradient(#2460cf, #9fd0ff); }
+.sky-evening { background: linear-gradient(#3b2f78, #e0627a 62%, #ffab5e); }
+.sky-night { background: linear-gradient(#070b24, #27336e); }
+.landscape.morning .sky-morning, .landscape.noon .sky-noon, .landscape.evening .sky-evening, .landscape.night .sky-night { opacity: 1; }
+.landscape .star { position: absolute; width: 2.5px; height: 2.5px; border-radius: 50%; background: #fff; opacity: 0; }
+.landscape.night .star { opacity: .85; animation: twinkle 2.8s ease-in-out infinite; }
+.landscape .orb { position: absolute; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 40px 8px rgba(255, 210, 122, .45); transition: left 1s var(--ease), top 1s var(--ease); }
+.landscape.night .orb { background: #e8ecff; box-shadow: 0 0 28px 4px rgba(232, 236, 255, .35); }
+.cloud { position: absolute; height: 18px; border-radius: 99px; background: #fff; opacity: .5; animation: drift 24s ease-in-out infinite alternate; }
+.cloud::before { content: ""; position: absolute; left: 22%; bottom: 100%; width: 45%; height: 70%; border-radius: 99px 99px 0 0; background: inherit; }
+.cloud-1 { width: 92px; left: 12%; top: 26%; }
+.cloud-2 { width: 64px; left: 68%; top: 40%; height: 12px; animation-duration: 32s; animation-delay: -9s; }
+.landscape.night .cloud { opacity: .25; }
+.hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 45%; display: block; }
+
+/* --- Giriş kabuğu --- */
+.auth-screen { min-height: 100vh; min-height: 100dvh; display: grid; }
+.auth-screen > .landscape-content { display: grid; place-items: center; padding: 24px 16px; }
+main.auth-card { width: min(380px, 100%); padding: 28px; border-radius: 22px; background: var(--glass); color: var(--text); border: 1px solid rgba(255, 255, 255, .25); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 24px 60px rgba(7, 11, 36, .35); }
+.auth-card h1 { margin: 14px 0 4px; }
+.auth-subtitle { margin: 0 0 18px; color: var(--muted); }
+.auth-card form { display: grid; gap: 10px; }
+.auth-card label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.auth-card input:not([type="checkbox"]) { width: 100%; padding: 11px 12px; border-radius: var(--radius-sm); color: var(--text); }
+.auth-card .btn.primary { padding: 11px; border-radius: var(--radius-sm); }
+
+/* --- Anasayfa üst bandı --- */
+.hero-banner { min-height: 230px; border-radius: var(--radius); margin-bottom: 20px; display: grid; }
+.hero-banner > .landscape-content { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding: 22px 24px; background: linear-gradient(100deg, rgba(7, 11, 36, .42), rgba(7, 11, 36, 0) 65%); }
+.hero-text { min-width: 0; text-shadow: 0 1px 8px rgba(7, 11, 36, .55); }
+.hero-text h1 { font-size: 28px; margin: 0; text-wrap: balance; }
+.hero-text p { margin: 6px 0 0; }
+.hero-date { opacity: .9; font-size: 13px; }
+.hero-actions { display: flex; gap: 6px; }
+.hero-actions .btn { color: var(--text); background: var(--glass); border-color: transparent; }
+
+/* --- Bitki --- */
+.habit-plant { flex-shrink: 0; overflow: visible; }
+.plant-grow { transform-box: fill-box; transform-origin: 50% 100%; animation: grow 1.2s cubic-bezier(.3, 1.4, .5, 1) both; }
+.plant-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 4.5s ease-in-out infinite alternate; }
+
+/* --- Dengeli hareket --- */
+.rise { animation: rise var(--dur-enter) var(--ease) both; }
+@keyframes rise { from { transform: translateY(12px); opacity: 0; } }
+@keyframes twinkle { 50% { opacity: .2; } }
+@keyframes drift { from { transform: translateX(-24px); } to { transform: translateX(40px); } }
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes grow { from { transform: scale(.15); } }
+@media (prefers-reduced-motion: reduce) {
+  .rise, .plant-grow, .plant-sway, .cloud, .landscape.night .star { animation: none; }
+  .sky-layer, .landscape .orb { transition: none; }
+}
