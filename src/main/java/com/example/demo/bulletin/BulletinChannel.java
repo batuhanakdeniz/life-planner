@@ -1,5 +1,6 @@
 package com.example.demo.bulletin;
 
+import com.example.demo.common.tenant.Owned;
 import java.time.Instant;
 import java.time.LocalTime;
 
@@ -10,16 +11,13 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/**
- * Bültende takip edilen YouTube kanalı. Veritabanı asıl kaynaktır; Obsidian'daki
- * Bülten/Kanallar.md ile iki yönlü senkron tutulur (bkz. ChannelVaultSync).
- */
+/** Bültende takip edilen YouTube kanalı. */
 @Entity
-@Table(name = "bulletin_channels")
+@Table(name = "bulletin_channels", uniqueConstraints = @UniqueConstraint(columnNames = { "user_id", "handle" }))
 @Getter
 @Setter
 @NoArgsConstructor
-public class BulletinChannel {
+public class BulletinChannel extends Owned {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -29,7 +27,7 @@ public class BulletinChannel {
 	private String name;
 
 	/** "@kanaladi" ya da kanal bağlantısı. Kanalın benzersiz anahtarıdır. */
-	@Column(nullable = false, unique = true)
+	@Column(nullable = false)
 	private String handle;
 
 	@Column(nullable = false)

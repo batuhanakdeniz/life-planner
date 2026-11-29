@@ -1,5 +1,6 @@
 package com.example.demo.goal;
 
+import com.example.demo.common.tenant.Owned;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -15,7 +16,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Goal {
+public class Goal extends Owned {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

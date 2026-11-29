@@ -13,7 +13,6 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,18 +31,12 @@ public class ProjectService {
 	static final double UPTIME_DOWN = 98.0;
 	static final int OPEN_ISSUES_WARN = 10;
 
-	/** Projeler değişti (Obsidian dosyasının yeniden yazılması için). */
-	public record ProjectsChanged() {
-	}
-
 	private final ProjectRepository projects;
 	private final Map<String, ProjectMetricsSource> sources;
-	private final ApplicationEventPublisher events;
 
-	public ProjectService(ProjectRepository projects, List<ProjectMetricsSource> sources, ApplicationEventPublisher events) {
+	public ProjectService(ProjectRepository projects, List<ProjectMetricsSource> sources) {
 		this.projects = projects;
 		this.sources = sources.stream().collect(Collectors.toMap(ProjectMetricsSource::name, Function.identity()));
-		this.events = events;
 	}
 
 	// ---------- Özet ve detay ----------
@@ -139,43 +132,18 @@ public class ProjectService {
 		p.setPosition((int) projects.count());
 		apply(p, req);
 		var saved = projects.save(p);
-		events.publishEvent(new ProjectsChanged());
 		return info(saved);
 	}
 
 	public ProjectInfo update(String slug, ProjectRequest req) {
 		var p = projects.findBySlugIgnoreCase(slug).orElseThrow(() -> new NotFoundException("Proje", slug));
 		apply(p, req);
-		events.publishEvent(new ProjectsChanged());
 		return info(p);
 	}
 
 	public void delete(String slug) {
 		var p = projects.findBySlugIgnoreCase(slug).orElseThrow(() -> new NotFoundException("Proje", slug));
 		projects.delete(p);
-		events.publishEvent(new ProjectsChanged());
-	}
-
-	/** İlk açılışta, hiç proje yoksa örnek 3 projeyi ekler. */
-	public boolean seedExamplesIfEmpty() {
-		if (projects.count() > 0) {
-			return false;
-		}
-		int pos = 0;
-		for (var e : List.of(
-				new String[] { "kampus-pazari", "Kampüs Pazarı", "Öğrenciler arası ikinci el pazarı", "web + mobil" },
-				new String[] { "fittakip", "FitTakip", "Antrenman ve beslenme takibi", "mobil" },
-				new String[] { "lezzet-rehberi", "Lezzet Rehberi", "Tarif ve restoran rehberi", "web" })) {
-			var p = new Project();
-			p.setSlug(e[0]);
-			p.setName(e[1]);
-			p.setDescription(e[2]);
-			p.setPlatform(e[3]);
-			p.setDashboardUrl("https://example.com/" + e[0] + "/dashboard");
-			p.setPosition(pos++);
-			projects.save(p);
-		}
-		return true;
 	}
 
 	private static void apply(Project p, ProjectRequest req) {

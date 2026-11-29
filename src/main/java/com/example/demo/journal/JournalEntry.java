@@ -1,5 +1,6 @@
 package com.example.demo.journal;
 
+import com.example.demo.common.tenant.Owned;
 import java.time.Instant;
 import java.time.LocalDate;
 
@@ -10,17 +11,17 @@ import lombok.Setter;
 
 /** Her gün için tek bir günlük kaydı. */
 @Entity
-@Table(name = "journal_entries")
+@Table(name = "journal_entries", uniqueConstraints = @UniqueConstraint(columnNames = { "user_id", "date" }))
 @Getter
 @Setter
 @NoArgsConstructor
-public class JournalEntry {
+public class JournalEntry extends Owned {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@Column(nullable = false, unique = true)
+	@Column(nullable = false)
 	private LocalDate date;
 
 	@Column(columnDefinition = "text")

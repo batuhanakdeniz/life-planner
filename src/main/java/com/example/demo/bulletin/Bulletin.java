@@ -1,5 +1,6 @@
 package com.example.demo.bulletin;
 
+import com.example.demo.common.tenant.Owned;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -12,17 +13,17 @@ import lombok.Setter;
 
 /** Bir günün bülteni. */
 @Entity
-@Table(name = "bulletins")
+@Table(name = "bulletins", uniqueConstraints = @UniqueConstraint(columnNames = { "user_id", "date" }))
 @Getter
 @Setter
 @NoArgsConstructor
-public class Bulletin {
+public class Bulletin extends Owned {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@Column(nullable = false, unique = true)
+	@Column(nullable = false)
 	private LocalDate date;
 
 	/** En üstteki "Günün özeti": kanalların kısa özetlerinin birleşimi. */

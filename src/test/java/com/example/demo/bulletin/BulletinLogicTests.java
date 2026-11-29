@@ -61,38 +61,7 @@ class BulletinLogicTests {
 		assertThat(BulletinService.pendingDates(tr("2026-10-14T09:00"), Optional.empty())).containsExactly(OCT14.minusDays(1));
 	}
 
-	// ---------- Kanallar.md ----------
-	@Test
-	void tableRoundTripsAndToleratesUserEdits() {
-		var rows = List.of(new ChannelTable.Row("Kanal A", "@kanala", true, LocalTime.NOON, 24),
-				new ChannelTable.Row("B | ekonomi", "https://www.youtube.com/@b", false, LocalTime.of(9, 30), 48));
-		var parsed = ChannelTable.parse(ChannelTable.render(rows));
-		assertThat(parsed.warnings()).isEmpty();
-		assertThat(parsed.rows()).isEqualTo(rows);
 
-		// Kullanıcının elle yazdığı satırlar: @ eksik, boş alanlar, Türkçe "hayır", tek haneli saat
-		var md = """
-				# Bülten kanalları
-				| Ad | Kanal | Aktif | Kesim | Geriye (saat) |
-				|---|---|---|---|---|
-				| Ekonomi | ekonomikanal | hayır | 9:00 | 12 |
-				| | @sadece | | | |
-				| Bozuk | @bozuk | belki | 12:00 | 24 |
-				""";
-		var p = ChannelTable.parse(md);
-		assertThat(p.rows()).containsExactly(
-				new ChannelTable.Row("Ekonomi", "@ekonomikanal", false, LocalTime.of(9, 0), 12),
-				new ChannelTable.Row("@sadece", "@sadece", true, LocalTime.NOON, 24));
-		assertThat(p.warnings()).singleElement().asString().contains("@bozuk");
-	}
-
-	@Test
-	void hashIgnoresRowOrder() {
-		var a = new ChannelTable.Row("A", "@a", true, LocalTime.NOON, 24);
-		var b = new ChannelTable.Row("B", "@b", true, LocalTime.NOON, 24);
-		assertThat(ChannelTable.hash(List.of(a, b))).isEqualTo(ChannelTable.hash(List.of(b, a)));
-		assertThat(ChannelTable.hash(List.of(a))).isNotEqualTo(ChannelTable.hash(List.of(a, b)));
-	}
 
 	@Test
 	void handleNormalization() {

@@ -82,19 +82,4 @@ class ProjectLogicTests {
 		assertThat(t.healthy()).isEqualTo(2);
 	}
 
-	@Test
-	void tableRoundTripsAndDerivesSlugFromName() {
-		var rows = List.of(new ProjectTable.Row("Kampüs Pazarı", "kampus-pazari", "İkinci el | pazar", "web", "https://x.io/d", true));
-		var parsed = ProjectTable.parse(ProjectTable.render(rows));
-		assertThat(parsed.warnings()).isEmpty();
-		assertThat(parsed.rows()).isEqualTo(rows);
-
-		var md = """
-				| Ad | Kod | Açıklama | Platform | Dashboard | Aktif |
-				|---|---|---|---|---|---|
-				| Yeni Proje |  |  |  |  | hayır |
-				""";
-		assertThat(ProjectTable.parse(md).rows())
-				.containsExactly(new ProjectTable.Row("Yeni Proje", "yeni-proje", null, null, null, false));
-	}
 }

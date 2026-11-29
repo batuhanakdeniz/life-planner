@@ -43,7 +43,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
 .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 20px 12px; display: flex; flex-direction: column; }
-.theme-toggle { margin-top: auto; }
+.account-link { margin-top: auto; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-link.active { color: var(--accent); }
+.theme-toggle { margin-top: 4px; }
 .brand { font-weight: 700; font-size: 18px; padding: 0 12px 20px; }
 .nav button {
   display: flex; gap: 10px; align-items: center; width: 100%; text-align: left;

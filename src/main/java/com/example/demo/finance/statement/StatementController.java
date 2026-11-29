@@ -2,8 +2,6 @@ package com.example.demo.finance.statement;
 
 import java.util.List;
 
-import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.context.event.EventListener;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
@@ -21,11 +19,6 @@ public class StatementController {
 
 	public StatementController(StatementService service) {
 		this.service = service;
-	}
-
-	@EventListener(ApplicationReadyEvent.class)
-	public void seed() {
-		service.seedDefaultsIfEmpty();
 	}
 
 	// --- Hesap özetleri ---

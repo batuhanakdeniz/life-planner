@@ -1,5 +1,6 @@
 package com.example.demo.bulletin;
 
+import com.example.demo.common.tenant.Owned;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +18,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class ChannelDigest {
+public class ChannelDigest extends Owned {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

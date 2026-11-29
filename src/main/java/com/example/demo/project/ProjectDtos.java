@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public final class ProjectDtos {
@@ -21,7 +22,7 @@ public final class ProjectDtos {
 			@Size(max = 64) String slug,
 			@Size(max = 500) String description,
 			@Size(max = 64) String platform,
-			@Size(max = 500) String dashboardUrl,
+			@Size(max = 500) @Pattern(regexp = "^(https?://\\S+)?$", message = "http:// ya da https:// ile başlamalı") String dashboardUrl,
 			Boolean active) {
 	}
 

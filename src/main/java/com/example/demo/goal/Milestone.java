@@ -1,5 +1,6 @@
 package com.example.demo.goal;
 
+import com.example.demo.common.tenant.Owned;
 import java.time.Instant;
 
 import jakarta.persistence.*;
@@ -12,7 +13,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Milestone {
+public class Milestone extends Owned {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

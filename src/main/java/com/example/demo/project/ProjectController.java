@@ -5,7 +5,6 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import com.example.demo.common.vault.VaultTableSync;
 import com.example.demo.project.ProjectDtos.*;
 
 import jakarta.validation.Valid;
@@ -15,11 +14,9 @@ import jakarta.validation.Valid;
 public class ProjectController {
 
 	private final ProjectService service;
-	private final ProjectVaultSync sync;
 
-	public ProjectController(ProjectService service, ProjectVaultSync sync) {
+	public ProjectController(ProjectService service) {
 		this.service = service;
-		this.sync = sync;
 	}
 
 	/** Projeler sayfası: toplamlar ve proje özetleri. */
@@ -57,9 +54,4 @@ public class ProjectController {
 		service.delete(slug);
 	}
 
-	/** Projeler.md ile hemen senkron yap. */
-	@PostMapping("/catalog/sync")
-	public VaultTableSync.Result syncNow() {
-		return sync.sync();
-	}
 }

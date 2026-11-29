@@ -1,5 +1,6 @@
 package com.example.demo.finance.statement;
 
+import com.example.demo.common.tenant.Owned;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -7,17 +8,17 @@ import lombok.Setter;
 
 /** Harcama sınıfı (Market, Restoran & Kafe …). Kullanıcı yenilerini ekleyebilir. */
 @Entity
-@Table(name = "spending_categories")
+@Table(name = "spending_categories", uniqueConstraints = @UniqueConstraint(columnNames = { "user_id", "name" }))
 @Getter
 @Setter
 @NoArgsConstructor
-public class SpendingCategory {
+public class SpendingCategory extends Owned {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@Column(nullable = false, unique = true, length = 64)
+	@Column(nullable = false, length = 64)
 	private String name;
 
 	/** Hex renk, ör. "#4ade80". */

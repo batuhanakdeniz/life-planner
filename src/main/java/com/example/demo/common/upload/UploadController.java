@@ -26,6 +26,8 @@ public class UploadController {
 		}
 	}
 
+	private static final java.util.Set<String> INLINE = java.util.Set.of("application/pdf", "image/png", "image/jpeg");
+
 	private final UploadService uploads;
 
 	public UploadController(UploadService uploads) {
@@ -41,9 +43,11 @@ public class UploadController {
 	public ResponseEntity<byte[]> content(@PathVariable Long id) {
 		var f = uploads.get(id);
 		var type = f.getContentType() != null ? MediaType.parseMediaType(f.getContentType()) : MediaType.APPLICATION_OCTET_STREAM;
+		// Yalnızca PDF ve resimler tarayıcıda açılır; diğerleri indirilir (yüklenen içerik sayfa olarak çalışmasın)
+		boolean inline = INLINE.contains(type.toString());
 		return ResponseEntity.ok()
-				.contentType(type)
-				.header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.inline().filename(f.getOriginalName(), java.nio.charset.StandardCharsets.UTF_8).build().toString())
+				.contentType(inline ? type : MediaType.APPLICATION_OCTET_STREAM)
+				.header(HttpHeaders.CONTENT_DISPOSITION, (inline ? ContentDisposition.inline() : ContentDisposition.attachment()).filename(f.getOriginalName(), java.nio.charset.StandardCharsets.UTF_8).build().toString())
 				.body(uploads.read(f));
 	}
 }

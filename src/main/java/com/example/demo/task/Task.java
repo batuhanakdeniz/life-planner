@@ -1,5 +1,6 @@
 package com.example.demo.task;
 
+import com.example.demo.common.tenant.Owned;
 import java.time.Instant;
 import java.time.LocalDate;
 
@@ -17,7 +18,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Task {
+public class Task extends Owned {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

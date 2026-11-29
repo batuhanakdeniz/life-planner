@@ -30,7 +30,12 @@ public class UploadService {
 	public record Upload(StoredFile file, boolean duplicate) {
 	}
 
-	private static final Set<String> ALLOWED_EXTENSIONS = Set.of("pdf", "csv", "xlsx", "xls", "png", "jpg", "jpeg", "txt");
+	/** İzin verilen uzantılar ve sunucunun belirlediği içerik türü (istemcinin bildirdiği türe güvenilmez). */
+	private static final java.util.Map<String, String> TYPES = java.util.Map.of(
+			"pdf", "application/pdf", "csv", "text/csv", "txt", "text/plain", "png", "image/png", "jpg", "image/jpeg",
+			"jpeg", "image/jpeg", "xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+			"xls", "application/vnd.ms-excel");
+	private static final Set<String> ALLOWED_EXTENSIONS = TYPES.keySet();
 
 	private final StoredFileRepository files;
 	private final Path root;
@@ -76,7 +81,7 @@ public class UploadService {
 		var f = new StoredFile();
 		f.setPurpose(purpose);
 		f.setOriginalName(name);
-		f.setContentType(contentType);
+		f.setContentType(TYPES.get(ext));
 		f.setSizeBytes(content.length);
 		f.setSha256(sha);
 		f.setStoragePath(relative.toString());

@@ -1,5 +1,6 @@
 package com.example.demo.common.upload;
 
+import com.example.demo.common.tenant.Owned;
 import java.time.Instant;
 
 import jakarta.persistence.*;
@@ -13,7 +14,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class StoredFile {
+public class StoredFile extends Owned {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

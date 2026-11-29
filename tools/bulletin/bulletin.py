@@ -8,7 +8,9 @@ Bülten yardımcısı: zamanlanmış Claude görevi bu betiği kullanır.
                                             → Claude'un yazdığı özetleri backend'e gönderir
 
 Çıktılar ~/.lifeplanner/bulletin/<tarih>/ altında tutulur (depoya girmez).
-Gereken: yt-dlp, çalışan backend (varsayılan http://localhost:8080, LIFEPLANNER_API ile değişir).
+Gereken: yt-dlp, çalışan backend (varsayılan http://localhost:8080, LIFEPLANNER_API ile değişir)
+ve bülten API anahtarı: web'de Hesap → API anahtarları'ndan oluşturulur, LIFEPLANNER_TOKEN ortam
+değişkeninde ya da ~/.lifeplanner/bulletin-token dosyasında tutulur (depoya girmez).
 """
 import argparse
 import html
@@ -24,6 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 API = os.environ.get("LIFEPLANNER_API", "http://localhost:8080/api").rstrip("/")
+TOKEN_FILE = Path(os.environ.get("LIFEPLANNER_TOKEN_FILE", Path.home() / ".lifeplanner" / "bulletin-token"))
 WORK = Path(os.environ.get("LIFEPLANNER_BULLETIN_DIR", Path.home() / ".lifeplanner" / "bulletin"))
 PLAYLIST_SCAN = 300         # kanal listesinde en fazla kaç video taransın (yaklaşık tarihle, hızlı)
 MAX_VIDEOS_PER_CHANNEL = 15 # kanal başına günde en fazla kaç video özetlensin
@@ -35,16 +38,30 @@ DESCRIPTION_LIMIT = 1500
 
 
 # ---------------------------------------------------------------- API
+def api_token():
+    token = os.environ.get("LIFEPLANNER_TOKEN", "").strip()
+    if not token and TOKEN_FILE.exists():
+        token = TOKEN_FILE.read_text().strip()
+    if not token:
+        sys.exit(f"API anahtarı yok. Web'de Hesap → API anahtarları'ndan oluşturup {TOKEN_FILE} dosyasına kaydet "
+                 "(ya da LIFEPLANNER_TOKEN ortam değişkenine yaz).")
+    return token
+
+
 def api(method, path, body=None):
     data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(API + path, data=data, method=method,
-                                 headers={"Content-Type": "application/json"} if data else {})
+    headers = {"Authorization": f"Bearer {api_token()}"}
+    if data:
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(API + path, data=data, method=method, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             raw = r.read()
             return json.loads(raw) if raw else None
     except urllib.error.HTTPError as e:
         detail = e.read().decode(errors="replace")
+        if e.code == 401:
+            sys.exit(f"API anahtarı geçersiz ya da silinmiş ({TOKEN_FILE}). Hesap sayfasından yenisini oluştur.")
         sys.exit(f"API hatası {e.code} {path}: {detail}")
     except urllib.error.URLError as e:
         sys.exit(f"Backend'e ulaşılamadı ({API}): {e.reason}. Backend çalışıyor mu?")

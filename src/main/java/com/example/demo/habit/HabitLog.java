@@ -1,5 +1,6 @@
 package com.example.demo.habit;
 
+import com.example.demo.common.tenant.Owned;
 import java.time.LocalDate;
 
 import jakarta.persistence.*;
@@ -13,7 +14,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class HabitLog {
+public class HabitLog extends Owned {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

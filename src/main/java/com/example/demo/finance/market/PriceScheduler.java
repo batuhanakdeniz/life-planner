@@ -6,11 +6,13 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Scheduled;
 
+import com.example.demo.common.tenant.TenantContext;
 import com.example.demo.finance.PortfolioService;
 
 /**
  * Otomatik fiyat güncellemesi (Europe/Istanbul saatiyle):
  * hafta içi 09:00–23:45 arası 15 dakikada bir, diğer zamanlarda 3 saatte bir.
+ * Tüm kullanıcıların varlıkları üzerinde sistem olarak çalışır.
  * Testlerde {@code lifeplanner.prices.enabled=false} ile kapatılır.
  */
 @Configuration
@@ -27,17 +29,21 @@ public class PriceScheduler {
 
 	@EventListener(ApplicationReadyEvent.class)
 	public void onStartup() {
-		portfolio.assignMissingSources();
-		Thread.ofVirtual().name("price-startup").start(prices::refreshAll);
+		TenantContext.runAsSystem(portfolio::assignMissingSources);
+		Thread.ofVirtual().name("price-startup").start(this::refreshAll);
 	}
 
 	@Scheduled(cron = "0 */15 9-23 * * MON-FRI", zone = "Europe/Istanbul")
 	public void marketHours() {
-		prices.refreshAll();
+		refreshAll();
 	}
 
 	@Scheduled(cron = "0 0 */3 * * *", zone = "Europe/Istanbul")
 	public void offHours() {
-		prices.refreshAll();
+		refreshAll();
+	}
+
+	private void refreshAll() {
+		TenantContext.runAsSystem(prices::refreshAll);
 	}
 }

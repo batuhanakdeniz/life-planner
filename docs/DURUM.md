@@ -7,7 +7,8 @@ Yeni bir oturumda bu dosyayı önce oku. Ayrıntılı kurulum ve çalıştırma 
 - **Backend:** Spring Boot 4, Java 25, PostgreSQL (`lifeplanner`), port 8080. Şema `ddl-auto=update` ile üretiliyor; yayın öncesi Flyway'e geçilecek.
 - **Web:** React + Vite, port 5173. `/api` istekleri backend'e proxy ediliyor (`API_TARGET` ile değiştirilebilir).
 - **Mobil:** Masaüstü (JavaFX) uygulaması kaldırıldı; proje telefon uygulamasıyla devam edecek.
-- **Obsidian kasası:** `~/Desktop/vault/batu/LifePlanner` (`LIFEPLANNER_VAULT`). Bülten ve Projeler tabloları iki yönlü senkron (`common/vault/VaultTableSync`).
+- **Kimlik doğrulama:** Spring Security + JWT (`auth/`), veri ayrımı Hibernate `@TenantId` ile (`common/tenant`). Ayrıntı README'de "Hesaplar ve güvenlik".
+- **Obsidian senkronu:** kaldırıldı (kullanıcı kararı, 2026-11-29); sonra yeniden yapılacak.
 - **Yüklenen dosyalar:** depo dışında `~/.lifeplanner/uploads` (`LIFEPLANNER_UPLOADS`). Ortak altyapı: `common/upload`, web'de `FileDrop`.
 - **Testler:** `./mvnw test` (38 test). Python tarafı: `python3 -m unittest tools/bulletin/test_bulletin.py`.
 
@@ -20,7 +21,10 @@ Finans'ta Ödemeler sekmesi iki alt sekmeye sahip: **Düzenli** ödemeler ve **H
 ## Kararlar
 
 **Genel**
-- Kullanıcı: Batuhan Akdeniz. Tek kullanıcılı, kimlik doğrulama yok.
+- Çok kullanıcılı, açık kayıt. Oturum: JWT erişim (15 dk) + dönen yenileme belirteci (30 gün; web'de HttpOnly çerez, mobilde gövde).
+- Tüm veriler kullanıcıya özel (bülten ve projeler dahil); döviz kurları ortak.
+- Girişten önceki veriler yeni hesaba **taşınmadı**: satırlar veritabanında `user_id` boş olarak duruyor, uygulamada görünmüyor.
+  Giriş öncesi yedek: `~/.lifeplanner/backups/`.
 - Depo herkese açık (`batuhanakdeniz/life-planner`). Commit'lerde gizli GitHub e-postası kullanılıyor (`49098686+batuhanakdeniz@users.noreply.github.com`).
 - Kişisel veri (ekstre, kart bilgisi, adres) depoya girmez. Testler uydurma satırlarla yazılır.
 - Yerel PostgreSQL şifresiz; şifre gerekirse macOS Anahtarlığı önerildi.
@@ -40,7 +44,7 @@ Finans'ta Ödemeler sekmesi iki alt sekmeye sahip: **Düzenli** ödemeler ve **H
 - Her gün 12:05'te zamanlanmış Claude Code görevi (`gunluk-bulten`) çalışır. Talimat: `tools/bulletin/GOREV.md`.
 - Varsayılan tarama aralığı: dünkü 12:00 → bugünkü 12:00 (Türkiye saati), kanal başına değiştirilebilir.
 - Altyazı yoksa başlık ve açıklamadan özet çıkarılır. Özetler Türkçe.
-- Kanallar henüz verilmedi (Obsidian'da `Bülten/Kanallar.md` ya da `bulletin_channels` tablosu).
+- Kanallar Bülten sayfasından eklenir. Görev, Hesap sayfasında oluşturulan API anahtarıyla bağlanır (`~/.lifeplanner/bulletin-token`).
 
 **Projeler**
 - Metrikler şimdilik sahte (`MockMetricsSource`). Gerçek kaynaklar `ProjectMetricsSource` arayüzüyle eklenecek.

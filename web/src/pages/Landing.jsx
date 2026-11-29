@@ -25,8 +25,8 @@ const FAQ = [
   ['Altın ve döviz fiyatları nereden geliyor?', 'Kurlar TCMB’den, altın fiyatları Truncgil’den, hisseler Yahoo’dan otomatik güncellenir.'],
 ]
 
-/** `onLogin` giriş ekranını açar; `hour` yalnızca önizleme/test içindir. */
-export default function Landing({ onLogin, hour }) {
+/** `onLogin` giriş, `onSignup` kayıt ekranını açar; `hour` yalnızca önizleme/test içindir. */
+export default function Landing({ onLogin, onSignup = onLogin, hour }) {
   const { phase } = useDayPhase(hour)
   return (
     <div className="landing">
@@ -45,7 +45,7 @@ export default function Landing({ onLogin, hour }) {
             <h1>Günün, hedeflerin ve paran <span className="ink-underline">tek defterde</span></h1>
             <p>Görevler, alışkanlıklar, hedefler, günlük ve finans. Her sabah tek sayfaya bak.</p>
             <div className="landing-ctas">
-              <button className="btn primary landing-cta" onClick={onLogin}>Ücretsiz dene</button>
+              <button className="btn primary landing-cta" onClick={onSignup}>Ücretsiz dene</button>
               <a className="btn landing-ghost" href="#ozellikler">Nasıl çalışıyor?</a>
             </div>
           </div>
@@ -91,7 +91,7 @@ export default function Landing({ onLogin, hour }) {
 
       <Landscape hour={hour} className="landing-close">
         <h2>Yarın sabah planın hazır olsun</h2>
-        <button className="btn primary landing-cta" onClick={onLogin}>Ücretsiz dene</button>
+        <button className="btn primary landing-cta" onClick={onSignup}>Ücretsiz dene</button>
       </Landscape>
     </div>
   )

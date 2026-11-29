@@ -1,5 +1,6 @@
 package com.example.demo.finance.statement;
 
+import com.example.demo.common.tenant.Owned;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -16,7 +17,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class StatementTransaction {
+public class StatementTransaction extends Owned {
 
 	/** Sınıfın nereden geldiği. MANUAL olanlara kural değişiklikleri dokunmaz. */
 	public enum CategorySource { RULE, MANUAL, NONE }

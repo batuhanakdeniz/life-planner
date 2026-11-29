@@ -1,5 +1,6 @@
 package com.example.demo.finance;
 
+import com.example.demo.common.tenant.Owned;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -16,7 +17,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Trade {
+public class Trade extends Owned {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

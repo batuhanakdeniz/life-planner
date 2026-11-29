@@ -1,5 +1,6 @@
 package com.example.demo.finance;
 
+import com.example.demo.common.tenant.Owned;
 import java.math.BigDecimal;
 import java.time.Instant;
 
@@ -12,18 +13,18 @@ import lombok.Setter;
 
 /** Alınıp satılan bir yatırım aracı: ör. Gram altın (TRY), USD (TRY), AAPL (USD). */
 @Entity
-@Table(name = "assets")
+@Table(name = "assets", uniqueConstraints = @UniqueConstraint(columnNames = { "user_id", "symbol" }))
 @Getter
 @Setter
 @NoArgsConstructor
-public class Asset {
+public class Asset extends Owned {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
 	/** Kısa kod; ileride anlık fiyat kaynağıyla eşleştirmek için kullanılacak (ör. "GRAM_ALTIN", "USD", "THYAO"). */
-	@Column(nullable = false, unique = true, length = 32)
+	@Column(nullable = false, length = 32)
 	private String symbol;
 
 	@Column(nullable = false)

@@ -43,3 +43,14 @@ build/
 
 ### Python ###
 __pycache__/
+
+### Sırlar ve kişisel veri (asla commit'lenmez) ###
+.env
+.env.*
+*.pem
+*.key
+*.p12
+jwt-secret
+bulletin-token
+*.sql
+*.dump

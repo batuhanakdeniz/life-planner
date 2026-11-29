@@ -19,9 +19,8 @@ export default function Projects() {
   const [selected, setSelected] = useState(null)
   const [error, setError] = useState(null)
 
-  useEffect(() => {
-    api.projects().then(setData).catch((e) => setError(e.message))
-  }, [])
+  const load = () => api.projects().then(setData).catch((e) => setError(e.message))
+  useEffect(() => { load() }, [])
 
   if (!data) return error ? <div className="error">{error}</div> : <p className="muted">Yükleniyor…</p>
   const { totals: t, projects } = data
@@ -38,10 +37,11 @@ export default function Projects() {
       <p className="subtitle">Projelerinin özet metrikleri. Ayrıntı için karta tıkla; her projenin kendi dashboard'u da bir tık uzakta.</p>
       {error && <div className="error" onClick={() => setError(null)}>{error}</div>}
 
+      <AddProject onAdded={load} onError={setError} empty={projects.length === 0} />
       {projects.length === 0 ? (
         <section className="card empty-state">
           <h2>Takip edilen proje yok</h2>
-          <p className="muted">Obsidian'da Projeler/Projeler.md tablosuna proje ekle. En geç 5 dakika içinde burada görünür.</p>
+          <p className="muted">Yukarıdan ilk projeni ekle.</p>
         </section>
       ) : (
         <>
@@ -172,5 +172,28 @@ function ProjectDetail({ slug, onClose, onError }) {
         </tbody>
       </table>
     </section>
+  )
+}
+
+function AddProject({ onAdded, onError, empty }) {
+  const [open, setOpen] = useState(empty)
+  const [form, setForm] = useState({ name: '', description: '', platform: '', dashboardUrl: '' })
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
+  if (!open) return <button className="btn" style={{ marginBottom: 16 }} onClick={() => setOpen(true)}>+ Proje ekle</button>
+  const submit = (e) => {
+    e.preventDefault()
+    api.createProject(form)
+      .then(() => { setForm({ name: '', description: '', platform: '', dashboardUrl: '' }); setOpen(false); onAdded() })
+      .catch((err) => onError(err.message))
+  }
+  return (
+    <form className="card row" onSubmit={submit} style={{ gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
+      <input placeholder="Proje adı" required maxLength={255} value={form.name} onChange={set('name')} />
+      <input placeholder="Kısa açıklama" maxLength={500} value={form.description} onChange={set('description')} />
+      <input placeholder="Platform (web, mobil…)" maxLength={64} value={form.platform} onChange={set('platform')} />
+      <input type="url" placeholder="Dashboard adresi (https://…)" maxLength={500} pattern="https?://.+" value={form.dashboardUrl} onChange={set('dashboardUrl')} />
+      <button className="btn primary">Ekle</button>
+      {!empty && <button type="button" className="btn ghost" onClick={() => setOpen(false)}>Vazgeç</button>}
+    </form>
   )
 }

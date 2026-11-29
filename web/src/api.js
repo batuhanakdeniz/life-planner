@@ -1,7 +1,22 @@
 // Backend REST API istemcisi. Vite proxy sayesinde göreli /api yolları kullanılır.
+// Her isteğe erişim belirteci eklenir; süresi dolmuşsa (401) bir kez yenilenip istek tekrarlanır.
+import { getAccessToken, refresh } from './auth.js'
 
-async function request(method, path, body) {
-  const res = await fetch(`/api${path}`, {
+async function authFetch(path, init) {
+  const send = () => {
+    const headers = new Headers(init.headers)
+    const token = getAccessToken()
+    if (token) headers.set('Authorization', `Bearer ${token}`)
+    return fetch(`/api${path}`, { ...init, headers })
+  }
+  let res = await send()
+  if (res.status === 401 && (await refresh())) res = await send()
+  if (res.status === 401) throw new Error('Oturumun kapandı, tekrar giriş yap')
+  return res
+}
+
+export async function request(method, path, body) {
+  const res = await authFetch(path, {
     method,
     headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
     body: body !== undefined ? JSON.stringify(body) : undefined,
@@ -20,7 +35,7 @@ async function request(method, path, body) {
 export async function upload(path, file) {
   const form = new FormData()
   form.append('file', file)
-  const res = await fetch(`/api${path}`, { method: 'POST', body: form })
+  const res = await authFetch(path, { method: 'POST', body: form })
   if (!res.ok) {
     const problem = await res.json().catch(() => ({}))
     throw new Error(problem.detail || (res.status === 413 ? 'Dosya çok büyük (en fazla 20 MB)' : `Yükleme başarısız: ${res.status}`))
@@ -96,14 +111,26 @@ export const api = {
   payPayment: (id, body) => post(`/finance/payments/${id}/pay`, body ?? {}),
   undoPayment: (logId) => del(`/finance/payments/logs/${logId}`),
 
+  // --- Hesap ---
+  me: () => get('/auth/me'),
+  changePassword: (currentPassword, newPassword) => post('/auth/password', { currentPassword, newPassword }),
+  apiTokens: () => get('/auth/api-tokens'),
+  createApiToken: (name) => post('/auth/api-tokens', { name }),
+  deleteApiToken: (id) => del(`/auth/api-tokens/${id}`),
+
   // --- Projeler ---
   projects: () => get('/projects'),
+  createProject: (p) => post('/projects/catalog', p),
+  deleteProject: (slug) => del(`/projects/catalog/${encodeURIComponent(slug)}`),
   project: (slug) => get(`/projects/${encodeURIComponent(slug)}`),
 
   // --- Bülten ---
   bulletin: (date) => get(`/bulletins${date ? `?date=${date}` : ''}`),
   bulletinDates: () => get('/bulletins/dates'),
   bulletinChannels: () => get('/bulletins/channels'),
+  createBulletinChannel: (c) => post('/bulletins/channels', c),
+  updateBulletinChannel: (id, c) => put(`/bulletins/channels/${id}`, c),
+  deleteBulletinChannel: (id) => del(`/bulletins/channels/${id}`),
 
   journal: (from, to) => get(`/journal?from=${from}&to=${to}`),
   journalEntry: (date) => get(`/journal/${date}`),

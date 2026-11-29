@@ -52,7 +52,9 @@ export default function Bulletin() {
       <p className="subtitle">Takip ettiğin YouTube kanallarının günlük özeti. Her gün 12:05'te hazırlanır.</p>
       {error && <div className="error" onClick={() => setError(null)}>{error}</div>}
 
-      {showChannels && <ChannelList channels={channels} />}
+      {(showChannels || channels.length === 0) && (
+        <ChannelList channels={channels} onChange={() => api.bulletinChannels().then(setChannels)} onError={setError} />
+      )}
 
       {bulletin === undefined && <p className="muted">Yükleniyor…</p>}
       {bulletin === null && (
@@ -60,7 +62,7 @@ export default function Bulletin() {
           <h2>{channels.length === 0 ? 'Takip edilecek kanal yok' : 'Henüz bülten yok'}</h2>
           <p className="muted">
             {channels.length === 0
-              ? "Obsidian'da Bülten/Kanallar.md tablosuna kanal ekle (ör. @kanaladi). En geç 5 dakika içinde buraya gelir."
+              ? 'Yukarıdan takip etmek istediğin bir YouTube kanalı ekle (ör. @kanaladi).'
               : 'İlk bülten bir sonraki 12:05 çalışmasında hazırlanacak.'}
           </p>
         </section>
@@ -70,14 +72,29 @@ export default function Bulletin() {
   )
 }
 
-function ChannelList({ channels }) {
+function ChannelList({ channels, onChange, onError }) {
+  const [form, setForm] = useState({ name: '', handle: '' })
+  const add = (e) => {
+    e.preventDefault()
+    api.createBulletinChannel({ name: form.name || form.handle, handle: form.handle })
+      .then(() => { setForm({ name: '', handle: '' }); onChange() })
+      .catch((err) => onError(err.message))
+  }
+  const act = (p) => p.then(onChange).catch((err) => onError(err.message))
+
   return (
     <section className="card" style={{ marginBottom: 16 }}>
       <div className="row" style={{ marginBottom: 6 }}>
         <h2 style={{ margin: 0 }}>Takip edilen kanallar</h2>
         <div className="spacer" />
-        <span className="muted">Düzenlemek için: Obsidian → Bülten/Kanallar.md ya da bulletin_channels tablosu</span>
       </div>
+      <form className="row" onSubmit={add} style={{ gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
+        <input placeholder="@kanaladi ya da kanal bağlantısı" required maxLength={255} value={form.handle}
+          onChange={(e) => setForm({ ...form, handle: e.target.value })} />
+        <input placeholder="Görünen ad (isteğe bağlı)" maxLength={255} value={form.name}
+          onChange={(e) => setForm({ ...form, name: e.target.value })} />
+        <button className="btn primary">Kanal ekle</button>
+      </form>
       <ul className="list">
         {channels.length === 0 && <li className="empty">Henüz kanal yok</li>}
         {channels.map((c) => (
@@ -85,6 +102,11 @@ function ChannelList({ channels }) {
             <span className="title">{c.name} <a className="muted" href={c.url} target="_blank" rel="noreferrer">{c.handle}</a></span>
             <span className="tag">{c.cutoffTime.slice(0, 5)} kesim · {c.lookbackHours} saat geriye</span>
             {!c.active && <span className="tag">pasif</span>}
+            <button className="btn ghost" title={c.active ? 'Duraklat' : 'Etkinleştir'}
+              onClick={() => act(api.updateBulletinChannel(c.id, { name: c.name, handle: c.handle, active: !c.active }))}>
+              {c.active ? '⏸' : '▶'}
+            </button>
+            <button className="btn ghost del" title="Sil" onClick={() => confirm(`${c.name} silinsin mi?`) && act(api.deleteBulletinChannel(c.id))}>✕</button>
           </li>
         ))}
       </ul>

@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,25 +31,14 @@ public class BulletinService {
 
 	private static final JsonMapper JSON = JsonMapper.builder().build();
 
-	/** Kanallar değişti (Obsidian dosyasının yeniden yazılması için). */
-	public record ChannelsChanged() {
-	}
-
-	/** Bülten kaydedildi (Obsidian notunun yazılması için). */
-	public record BulletinSaved(LocalDate date) {
-	}
-
 	private final BulletinChannelRepository channels;
 	private final BulletinRepository bulletins;
 	private final ChannelDigestRepository digests;
-	private final ApplicationEventPublisher events;
 
-	public BulletinService(BulletinChannelRepository channels, BulletinRepository bulletins, ChannelDigestRepository digests,
-			ApplicationEventPublisher events) {
+	public BulletinService(BulletinChannelRepository channels, BulletinRepository bulletins, ChannelDigestRepository digests) {
 		this.channels = channels;
 		this.bulletins = bulletins;
 		this.digests = digests;
-		this.events = events;
 	}
 
 	// ---------- Kanallar ----------
@@ -68,7 +56,6 @@ public class BulletinService {
 		c.setPosition((int) channels.count());
 		apply(c, req, handle);
 		var saved = channels.save(c);
-		events.publishEvent(new ChannelsChanged());
 		return toResponse(saved);
 	}
 
@@ -79,7 +66,6 @@ public class BulletinService {
 			throw new IllegalArgumentException("Bu kanal zaten listede: " + handle);
 		});
 		apply(c, req, handle);
-		events.publishEvent(new ChannelsChanged());
 		return toResponse(c);
 	}
 
@@ -88,7 +74,6 @@ public class BulletinService {
 		// Geçmiş bültenler kalır; kanal bağlantısı kopar, ad ve handle kopyası korunur
 		digests.findByChannelId(id).forEach(d -> d.setChannel(null));
 		channels.delete(c);
-		events.publishEvent(new ChannelsChanged());
 	}
 
 	private static void apply(BulletinChannel c, ChannelRequest req, String handle) {
@@ -217,7 +202,6 @@ public class BulletinService {
 			b.getChannels().add(d);
 		}
 		var saved = bulletins.save(b);
-		events.publishEvent(new BulletinSaved(date));
 		return toResponse(saved);
 	}
 

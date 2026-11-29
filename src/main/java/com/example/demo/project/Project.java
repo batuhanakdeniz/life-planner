@@ -1,5 +1,6 @@
 package com.example.demo.project;
 
+import com.example.demo.common.tenant.Owned;
 import java.time.Instant;
 
 import org.hibernate.annotations.ColumnDefault;
@@ -9,20 +10,20 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/** Takip edilen bir proje. Obsidian'daki Projeler/Projeler.md ile iki yönlü senkron tutulur. */
+/** Takip edilen bir proje. */
 @Entity
-@Table(name = "projects")
+@Table(name = "projects", uniqueConstraints = @UniqueConstraint(columnNames = { "user_id", "slug" }))
 @Getter
 @Setter
 @NoArgsConstructor
-public class Project {
+public class Project extends Owned {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	/** Kısa, benzersiz kod (ör. "kampus-pazari"). Obsidian tablosundaki satırın anahtarı. */
-	@Column(nullable = false, unique = true, length = 64)
+	/** Kısa, kullanıcı içinde benzersiz kod (ör. "kampus-pazari"). */
+	@Column(nullable = false, length = 64)
 	private String slug;
 
 	@Column(nullable = false)

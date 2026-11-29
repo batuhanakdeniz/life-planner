@@ -8,9 +8,13 @@ Bu dosya, her gün 12:05'te çalışan zamanlanmış Claude görevinin talimatı
 Proje klasörü: `/Users/batuhanakdeniz/Desktop/repos/demo`. Tüm komutları orada çalıştır.
 
 1. **Backend'in çalıştığından emin ol.**
-   `curl -s -m 5 http://localhost:8080/api/bulletins/pending` yanıt vermiyorsa backend'i arka planda başlat:
+   `curl -s -m 5 -o /dev/null -w '%{http_code}' http://localhost:8080/api/bulletins/pending` hiç yanıt vermiyorsa (401 de bir yanıttır, backend çalışıyor demektir) backend'i arka planda başlat:
    `JAVA_HOME=/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home ./mvnw -q spring-boot:run > /tmp/lifeplanner-backend.log 2>&1 &`
    Ardından en fazla 90 saniye boyunca 3 saniyede bir tekrar dene. Açılmazsa logun son satırlarını raporla ve dur.
+
+   Betik backend'e `~/.lifeplanner/bulletin-token` dosyasındaki API anahtarıyla bağlanır. Anahtar yoksa ya da
+   geçersizse betik bunu söyler; o zaman "API anahtarı gerekiyor: web'de Hesap → API anahtarları" diye raporla ve dur.
+   Anahtarı asla rapora, dosyalara ya da commit'lere yazma.
 
 2. **Bekleyen günleri al:** `python3 tools/bulletin/bulletin.py pending` → JSON tarih listesi (eskiden yeniye).
    Liste boşsa "Bekleyen bülten yok" diye raporla ve bitir. Kaçırılmış günler varsa hepsini sırayla işle.

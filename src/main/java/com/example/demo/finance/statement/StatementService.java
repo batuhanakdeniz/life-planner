@@ -305,7 +305,7 @@ public class StatementService {
 		reapplyRules();
 	}
 
-	/** İlk açılışta hazır sınıfları ve kuralları ekler. */
+	/** Yeni kullanıcıya hazır sınıfları ve kuralları ekler (kayıt sırasında, kullanıcının adına çağrılır). */
 	public boolean seedDefaultsIfEmpty() {
 		if (categories.count() > 0) {
 			return false;

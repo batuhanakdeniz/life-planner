@@ -1,5 +1,6 @@
 package com.example.demo.finance.statement;
 
+import com.example.demo.common.tenant.Owned;
 import java.time.Instant;
 
 import jakarta.persistence.*;
@@ -12,11 +13,11 @@ import lombok.Setter;
  * Kullanıcının kuralları hazır kurallardan önce gelir; birden çok kural uyarsa en uzun desen kazanır.
  */
 @Entity
-@Table(name = "category_rules", uniqueConstraints = @UniqueConstraint(columnNames = { "pattern", "user_defined" }))
+@Table(name = "category_rules", uniqueConstraints = @UniqueConstraint(columnNames = { "user_id", "pattern", "user_defined" }))
 @Getter
 @Setter
 @NoArgsConstructor
-public class CategoryRule {
+public class CategoryRule extends Owned {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

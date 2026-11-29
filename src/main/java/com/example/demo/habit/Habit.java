@@ -1,5 +1,6 @@
 package com.example.demo.habit;
 
+import com.example.demo.common.tenant.Owned;
 import java.time.DayOfWeek;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -16,7 +17,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Habit {
+public class Habit extends Owned {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -31,6 +31,37 @@ npm --prefix web install && npm --prefix web run dev   # 2) web → http://local
 
 Veritabanı bağlantısı ortam değişkenleriyle değiştirilebilir: `DB_URL`, `DB_USER`, `DB_PASSWORD`.
 
+## Hesaplar ve güvenlik
+
+Uygulama çok kullanıcılıdır: e-posta + şifreyle kayıt olunur, her kullanıcının görevleri, alışkanlıkları, hedefleri,
+günlüğü, finans verileri, bülteni ve projeleri yalnızca kendisine görünür. Döviz kurları ortaktır.
+
+- **Oturum:** kısa ömürlü erişim belirteci (JWT, HS256, 15 dk) + yenileme belirteci (30 gün). Web'de yenileme belirteci
+  `HttpOnly; SameSite=Strict` çerezde durur, JavaScript göremez; erişim belirteci yalnızca bellekte tutulur. Telefon
+  uygulaması `"client":"mobile"` gönderir ve yenileme belirtecini yanıtta alır (cihazın güvenli deposunda saklanmalı).
+- **Yenileme belirteci her kullanımda değişir.** Eski bir belirteç tekrar kullanılırsa çalınmış sayılır ve o oturum
+  tümüyle kapatılır. Şifre değiştirilince tüm oturumlar kapanır.
+- **Şifreler** BCrypt ile saklanır (8–72 bayt). Hatalı girişte e-postanın kayıtlı olup olmadığı belli edilmez; aynı IP ve
+  e-postadan 15 dakikada 5 hatalı denemeden sonra giriş geçici olarak engellenir.
+- **Veri ayrımı** Hibernate'in `@TenantId` özelliğiyle yapılır (`common/tenant`): her kayıtta `user_id` vardır ve tüm
+  sorgulara (id ile bulma dahil) otomatik eklenir, başka kullanıcının kaydına erişim 404 döner.
+- **API anahtarları** (Hesap sayfası) yalnızca bülten görevinin uç noktalarına erişebilir.
+- **Sırlar depoya girmez.** JWT anahtarı `LIFEPLANNER_JWT_SECRET` (Base64, en az 32 bayt) ile verilir; verilmezse ilk açılışta
+  rastgele üretilip `~/.lifeplanner/jwt-secret` dosyasına (yalnızca sahibi okuyabilir) yazılır.
+
+| Ortam değişkeni | Varsayılan | Açıklama |
+|---|---|---|
+| `LIFEPLANNER_JWT_SECRET` | — | JWT imza anahtarı; yayında mutlaka verilmeli |
+| `LIFEPLANNER_JWT_SECRET_FILE` | `~/.lifeplanner/jwt-secret` | Anahtar verilmezse kullanılan dosya |
+| `LIFEPLANNER_REGISTRATION_OPEN` | `true` | `false` yapılırsa yeni hesap açılamaz |
+| `LIFEPLANNER_SECURE_COOKIE` | `false` | HTTPS arkasında yayında `true` yapılmalı |
+
+Uç noktalar: `POST /api/auth/register`, `/login`, `/refresh`, `/logout`, `/password`; `GET /api/auth/me`;
+`/api/auth/api-tokens`. Diğer tüm `/api/**` uçları `Authorization: Bearer <erişim belirteci>` ister.
+
+> **Yayına çıkmadan önce:** HTTPS, `LIFEPLANNER_JWT_SECRET`, `LIFEPLANNER_SECURE_COOKIE=true`, Flyway migration'ları.
+> Giriş denemesi sınırı bellek içidir; birden çok sunucuda çalışırken ortak bir depoya (ör. Redis) taşınmalı.
+
 ## Modüller
 
 | Modül | Web | API |
@@ -72,11 +103,14 @@ Veritabanı bağlantısı ortam değişkenleriyle değiştirilebilir: `DB_URL`, 
 
 1. Her gün **12:05**'te zamanlanmış bir Claude Code görevi çalışır (talimatı: [`tools/bulletin/GOREV.md`](tools/bulletin/GOREV.md)). Uygulama kapalıysa açıldığında çalışır; kaçırılan günler (en fazla 7) sırayla telafi edilir.
 2. [`tools/bulletin/bulletin.py`](tools/bulletin/bulletin.py) yt-dlp ile her kanalın zaman aralığındaki videolarını ve altyazılarını toplar (kanal başına günde en fazla 15 video).
-3. Claude altyazıları Türkçe özetler ve backend'e gönderir; bülten web sitesinde görünür ve Obsidian'a `Bülten/YYYY-MM-DD.md` olarak yazılır.
+3. Claude altyazıları Türkçe özetler ve backend'e gönderir; bülten web sitesinde görünür.
 
-**Kanalları düzenleme:** Obsidian'da `Bülten/Kanallar.md` tablosu ya da veritabanındaki `bulletin_channels` tablosu. İkisi iki yönlü senkron (en geç 5 dk). Varsayılan tarama aralığı her kanal için dünkü 12:00 → bugün 12:00 (Türkiye saati); kanal başına `Kesim` ve `Geriye (saat)` sütunlarıyla değiştirilebilir.
+**Kanalları düzenleme:** Bülten sayfasındaki **Kanallar** bölümünden eklenir, duraklatılır ya da silinir. Varsayılan tarama aralığı her kanal için dünkü 12:00 → bugün 12:00 (Türkiye saati); kanal başına `cutoffTime` ve `lookbackHours` ile (`PUT /api/bulletins/channels/{id}`) değiştirilebilir.
 
-Gereken: `brew install yt-dlp`. Kasa yolu `LIFEPLANNER_VAULT` ile değiştirilebilir.
+**API anahtarı:** görev backend'e kullanıcı adına bağlanır. Web'de Hesap → API anahtarları'ndan bir anahtar oluşturup
+`~/.lifeplanner/bulletin-token` dosyasına kaydet (ya da `LIFEPLANNER_TOKEN`). Anahtar yalnızca bülten uçlarına erişebilir.
+
+Gereken: `brew install yt-dlp`.
 
 ### Hesap özetleri nasıl çalışır
 
@@ -89,7 +123,7 @@ Gereken: `brew install yt-dlp`. Kasa yolu `LIFEPLANNER_VAULT` ile değiştirileb
 
 ### Projeler nasıl çalışır
 
-- Proje listesi (ad, kod, açıklama, platform, dashboard bağlantısı) Obsidian'daki `Projeler/Projeler.md` ile iki yönlü senkron. İlk açılışta 3 örnek proje eklenir.
+- Projeler sayfasındaki **+ Proje ekle** ile eklenir (ad, açıklama, platform, dashboard bağlantısı).
 - **Metrikler şimdilik örnek (sahte) veridir** ve sayfada "örnek veri" etiketiyle gösterilir. Değerler proje kodu ve güne göre üretilir; aynı gün içinde değişmez.
 - Gerçek veriye geçmek için `ProjectMetricsSource` arayüzünün yeni bir uygulaması yazılır (ör. analitik aracı, ödeme sağlayıcısı, uptime servisi) ve projenin `metrics_source` alanı ona çevrilir.
 - Sağlık eşikleri: hata oranı > %1, 30 günlük uptime < %99,5 ya da 10+ açık hata → **Uyarı**; uptime < %98 → **Kesinti**.
@@ -98,4 +132,4 @@ Gereken: `brew install yt-dlp`. Kasa yolu `LIFEPLANNER_VAULT` ile değiştirileb
 
 - Şema şu an `ddl-auto=update` ile entity'lerden üretiliyor; yayına çıkmadan önce Flyway migration'larına geçilecek.
 - Spring AI (Claude) bağımlılığı `pom.xml`'de yorum satırında; yapay zeka özellikleri eklenince açılacak.
-- Şu an tek kullanıcılı; kimlik doğrulama yok.
+- Obsidian senkronu kaldırıldı; ileride yeniden eklenecek.
