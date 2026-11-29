@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 import { addDays, formatDate, MOODS, PRIORITY, today } from '../util.js'
 import { PaymentRow } from './finance/PaymentsView.jsx'
+import HeroBanner from '../design/HeroBanner.jsx'
+import HabitPlant from '../design/HabitPlant.jsx'
 
 export default function Today() {
   const [date, setDate] = useState(today())
@@ -32,16 +34,15 @@ export default function Today() {
 
   return (
     <>
-      <div className="row">
-        <div>
-          <h1>{isToday ? 'Bugün' : formatDate(date, { day: 'numeric', month: 'long' })}</h1>
-          <p className="subtitle">{formatDate(date)}</p>
-        </div>
-        <div className="spacer" />
-        <button className="btn" onClick={() => setDate(addDays(date, -1))}>‹</button>
-        {!isToday && <button className="btn" onClick={() => setDate(today())}>Bugün</button>}
-        <button className="btn" onClick={() => setDate(addDays(date, 1))}>›</button>
-      </div>
+      <HeroBanner
+        subtitle={formatDate(date)}
+        summary={daySummary(summary, isToday)}
+        actions={<>
+          <button className="btn" aria-label="Önceki gün" onClick={() => setDate(addDays(date, -1))}>‹</button>
+          {!isToday && <button className="btn" onClick={() => setDate(today())}>Bugün</button>}
+          <button className="btn" aria-label="Sonraki gün" onClick={() => setDate(addDays(date, 1))}>›</button>
+        </>}
+      />
 
       {error && <div className="error" onClick={() => setError(null)}>{error}</div>}
 
@@ -104,6 +105,7 @@ export default function Today() {
                   </div>
                 </div>
                 {h.currentStreak > 0 && <span className="streak">🔥 {h.currentStreak}</span>}
+                <HabitPlant streak={h.currentStreak} />
               </li>
             ))}
           </ul>
@@ -128,6 +130,13 @@ export default function Today() {
       </div>
     </>
   )
+}
+
+function daySummary({ tasksTotal, tasksDone }, isToday) {
+  const day = isToday ? 'Bugün' : 'Bu gün'
+  if (tasksTotal === 0) return `${day} için görev yok.`
+  if (tasksDone === tasksTotal) return `${tasksTotal} görevin tamamı bitti.`
+  return `${tasksTotal} görevden ${tasksDone} tanesi tamam.`
 }
 
 function Stat({ value, label, plain }) {

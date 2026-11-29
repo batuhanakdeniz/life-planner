@@ -14,7 +14,11 @@ Maketler: https://claude.ai/artifact/6TpCams8gDMgww93aViM69
 import './design/tokens.css'
 ```
 
-Bu satır tüm uygulamanın renklerini ve yazı tiplerini değiştirir. Henüz eklenmedi; giriş ya da anasayfa işi bağlarken eklenecek. Aşağıdaki bileşenler bu dosya yüklü varsayar.
+Bu satır tüm uygulamanın renklerini ve yazı tiplerini değiştirir; anasayfa işiyle eklendi. Aşağıdaki bileşenler bu dosya yüklü varsayar.
+
+## Karşılama sayfası
+
+`web/src/pages/Landing.jsx`, giriş yapmamış ziyaretçi içindir ve şimdilik yalnızca `#welcome` adresinde görünür. Giriş bağlanırken `App.jsx` içinde oturum yoksa `<Landing onLogin={…}/>` gösterilir; `onLogin` giriş ekranını açar. Üst bölümü manzarayı kullanır.
 
 ## Kurallar
 

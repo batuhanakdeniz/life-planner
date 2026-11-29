@@ -7,6 +7,7 @@ import Journal from './pages/Journal.jsx'
 import Finance from './pages/Finance.jsx'
 import Bulletin from './pages/Bulletin.jsx'
 import Projects from './pages/Projects.jsx'
+import Landing from './pages/Landing.jsx'
 
 const PAGES = [
   { id: 'today', icon: '☀️', label: 'Bugün', component: Today },
@@ -44,6 +45,10 @@ export default function App() {
 
   const current = PAGES.find((p) => p.id === page) ?? PAGES[0]
   const Page = current.component
+
+  // Giriş bağlanana kadar karşılama sayfası yalnızca #welcome adresinde görünür.
+  // Giriş eklendiğinde: oturum yoksa <Landing/> gösterilir, onLogin giriş ekranını açar.
+  if (page === 'welcome') return <Landing onLogin={() => (location.hash = 'today')} />
 
   return (
     <div className="layout">

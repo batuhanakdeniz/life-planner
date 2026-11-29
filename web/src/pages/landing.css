@@ -1,0 +1,24 @@
+/* Karşılama sayfası yerleşimi. Renkler ve hareket design/ değişkenlerinden gelir. */
+.landing-hero { min-height: min(78vh, 640px); display: grid; }
+.landing-hero > .landscape-content { display: flex; flex-direction: column; background: linear-gradient(rgba(7, 11, 36, .38), rgba(7, 11, 36, 0) 70%); }
+.landing-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: min(1040px, 100%); margin: 0 auto; padding: 18px 20px; }
+.landing-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; text-shadow: 0 1px 8px rgba(7, 11, 36, .55); }
+.btn.landing-glass { color: var(--text); background: var(--glass); border-color: transparent; white-space: nowrap; }
+.btn.landing-glass:hover { background: var(--surface); }
+.landing-intro { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px 20px 120px; text-shadow: 0 1px 10px rgba(7, 11, 36, .6); }
+.landing-intro h1 { font-size: clamp(28px, 5vw, 46px); line-height: 1.2; max-width: 18ch; margin: 8px 0; text-wrap: balance; }
+.landing-intro p { margin: 4px 0; max-width: 46ch; }
+.btn.landing-cta { margin-top: 20px; padding: 12px 26px; text-shadow: none; }
+
+.landing-body { width: min(1040px, 100%); margin: 0 auto; padding: 40px 20px 56px; display: grid; gap: 32px; }
+.landing-features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.landing-features h3 { font-size: 15px; margin: 12px 0 6px; }
+.landing-features p { margin: 0; color: var(--muted); line-height: 1.5; }
+.landing-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--accent); font-size: 20px; }
+
+.landing-growth { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.landing-growth h2 { margin-bottom: 4px; }
+.landing-growth p { margin: 0; }
+.landing-growth ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 24px; }
+.landing-growth li { display: grid; justify-items: center; gap: 6px; }
+@media (max-width: 480px) { .landing-growth ol { width: 100%; justify-content: space-between; gap: 8px; } }

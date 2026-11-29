@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 import { addDays, DAYS, formatDate, startOfWeek, today } from '../util.js'
+import HabitPlant from '../design/HabitPlant.jsx'
 
 const COLORS = ['#a78bfa', '#22d3ee', '#4ade80', '#fbbf24', '#f472b6', '#fb923c', '#60a5fa', '#f87171']
 
@@ -171,6 +172,7 @@ function HabitDetail({ habit, onEdit, onArchive, onDelete }) {
   return (
     <section className="card" style={{ marginTop: 20, '--hc': habit.color || undefined }}>
       <div className="row">
+        <HabitPlant streak={habit.currentStreak} size={48} />
         <h2 style={{ margin: 0 }}>{habit.icon} {habit.name}</h2>
         <div className="spacer" />
         <button className="btn" onClick={onEdit}>Düzenle</button>
